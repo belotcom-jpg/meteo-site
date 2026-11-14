@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- ClassroomPDC — V2.6 (pages + widgets) -->
+<!-- ClassroomPDC — V3.0 (pages + widgets) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClassroomPDC · V2.6</title>
+<title>ClassroomPDC · V3.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -71,6 +71,18 @@
   body.present .tabs,body.present .toolbar{display:none!important}
   body.present #presentExit{display:block}
   body.present .stage{margin-top:0}
+  body.fs .tabs,body.fs .toolbar{display:none!important}
+  body.fs .app,body.present .app{padding:0}
+  body.fs .stage,body.present .stage{margin-top:0}
+  body.fs .canvas,body.present .canvas{border:none;border-radius:0}
+  body.fs.fsmenu .tabs,body.fs.fsmenu .toolbar{display:flex!important;position:fixed;left:0;right:0;z-index:2900;background:rgba(250,247,238,.98);box-shadow:0 8px 20px rgba(0,0,0,.18);padding:6px 10px;box-sizing:border-box}
+  body.fs.fsmenu .tabs{top:0;min-height:46px}
+  body.fs.fsmenu .toolbar{top:46px;padding-bottom:8px}
+  #fsBar{position:fixed;top:6px;right:6px;z-index:3000;display:none;gap:6px;opacity:.25;transition:opacity .2s}
+  body.fs #fsBar{display:flex}
+  body.present #fsBar{display:none}
+  #fsBar:hover{opacity:1}
+  #fsBar button{border:none;background:rgba(20,20,16,.82);color:#fff;font-family:inherit;font-weight:700;font-size:.8rem;border-radius:10px;padding:.4rem .65rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
   @media print{ .tabs,.toolbar,.popover,.modal-bg,#presentExit,.w-head,.w-resize{display:none!important} .stage{overflow:visible!important;height:auto!important} .app{height:auto!important;display:block!important} body{background:#fff!important} .canvas{overflow:visible!important} .widget{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid} }
 
   .stage{flex:1 1 auto;min-height:0;overflow:auto;margin-top:6px;position:relative}
@@ -938,6 +950,10 @@
   .lv-zoom.on{display:flex}
   .lv-zoom img{max-width:92vw;max-height:86vh;border-radius:10px;background:#fff}
   .lv-zl{color:#fff;font-weight:800;font-size:1.1rem}
+  .vw.drag{outline:3px dashed #5b76c4;outline-offset:-6px;background:rgba(91,118,196,.08)}
+  .vd-v{flex:1;min-height:0;width:100%;background:#000;border-radius:10px;object-fit:contain}
+  .vd-bar{display:flex;gap:6px;align-items:center}
+  .vd-n{flex:1;font-size:.75rem;font-weight:700;color:#8a8a7c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .nz{height:100%;display:flex;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box;justify-content:center}
   .nz-lvl{display:flex;align-items:center;gap:10px}
   .nz-bar{flex:1;height:26px;border-radius:13px;background:rgba(27,27,23,.1);border:1.5px solid var(--edge);position:relative;overflow:hidden}
@@ -1063,7 +1079,7 @@
 <body>
   <div class="app">
     <nav class="tabs" id="tabs" aria-label="Pages">
-      <span class="brand">ClassroomPDC <span class="ver">V2.6</span></span>
+      <span class="brand">ClassroomPDC <span class="ver">V3.0</span></span>
     </nav>
     <div class="toolbar">
       <button class="btn primary" id="addW">+ Widget</button>
@@ -1166,7 +1182,7 @@
   <div class="modal-bg" id="helpBg" hidden>
     <div class="modal help" role="dialog" aria-modal="true">
       <div class="help-head">
-        <h3>ClassroomPDC — aide <span class="help-ver">V2.6</span></h3>
+        <h3>ClassroomPDC — aide <span class="help-ver">V3.0</span></h3>
         <div class="help-tabs">
           <button class="help-tab on" data-view="over" type="button">Vue d'ensemble</button>
           <button class="help-tab" data-view="detail" type="button">Vue détaillée</button>
@@ -1207,7 +1223,7 @@
             <li><b>Lien kiosque</b> : ajoute <code>#page=2</code> à l'URL pour ouvrir directement la page 2, et <code>#page=2&amp;kiosque</code> pour l'ouvrir en mode présentation (interface masquée).</li>
             <li><b>🎨 Thème → 🖼 Image de fond</b> : choisis une photo comme fond de la page (compressée automatiquement) ; « ✕ Retirer l’image » pour revenir au thème.</li>
             <li><b>⤢ Agrandir</b> : agrandit la zone de travail par paliers (1×1 → 2×2 → 3×3). La page s'étend <b>à droite et vers le bas</b> (défilement), avec des repères qui marquent chaque « écran ». Chaque page garde son propre niveau.</li>
-            <li><b>⛶ Plein écran</b> : passe l'appli en plein écran pour vidéoprojeter (re-cliquer pour quitter).</li>
+            <li><b>⛶ Plein écran</b> : passe en plein écran et libère toute la place (onglets, boutons, marges et cadre disparaissent). Un petit <b>☰</b> discret en haut à droite rouvre temporairement les onglets et la barre d'outils, <b>✕ Quitter</b> ou Échap pour sortir. <b>📺 Présentation</b> gagne aussi les marges.</li>
             <li><b>🔓 / 🔒</b> sur chaque widget : verrouille sa position (impossible de le déplacer ou redimensionner par erreur).</li>
             <li><b>Ctrl+Z / Ctrl+Y</b> : annuler / rétablir (ajout, déplacement, redimensionnement, suppression de widgets, agrandissement de page).</li>
             <li><b>Thème</b> de page : change l'ambiance de fond.</li>
@@ -1217,7 +1233,7 @@
         </details>
         <details><summary>🪑 Plan de classe</summary>
           <ul>
-            <li><b>📡 Classe connectée (bêta)</b> : démarre une session → code 4 lettres + QR ; le widget 📡 lui-même est <b>invisible dans la diffusion</b> (les élèves ne voient jamais ton tableau de bord de session) ; 🖥 Tableau et 🔑 Codes sont <b>actifs par défaut</b> ; un menu <b>🏫 Classe de la session</b> permet de choisir quelle classe du Plan alimente la session (liste des noms, places, plan élève, groupes-voisins) ; les élèves ouvrent <b>Eleve.html</b>, choisissent leur nom dans cette classe (prénom déjà connecté = <b>grisé et verrouillé</b> : usurpation refusée et signalée, reconnexion légitime automatique ; ✕ pour exclure et libérer un prénom ; interrupteur <b>🔑 Codes</b> : 1re connexion avec le code initial communiqué en classe, puis <b>changement obligatoire</b> vers un mot de passe personnel — haché, conservé de session en session, modifiable par l'élève (🔑) ; <b>🔑⟲</b> côté prof pour réinitialiser un élève ou tous) et peuvent <b>lever la main</b> (le siège s’illumine ✋ sur le plan), <b>poser une question</b> (avec leur place), répondre aux <b>sondages</b> (QCM, V/F, réponse courte, vote — stats en direct + liste des non-répondants) et recevoir <b>consignes et documents</b>. <b>📢 En direct</b> : minuteur et feu tricolore affichés chez tous les élèves, <b>👀 mode attention</b> (fige les téléphones : « les yeux au tableau »). <b>🚦 Météo de compréhension</b> : chaque élève signale 🟢/🟡/🔴 — jauge en direct + liseré coloré sous les sièges du plan. <b>🎡 Tirage au sort</b> (avec ou sans remise, l'élu reçoit « C'est toi ! ») et <b>👥 groupes</b> (aléatoires ou par voisins de plan, envoyés à chacun). Bouton <b>📡 Élèves</b> dans le widget ⚡ Questions flash pour envoyer ses 9 vraies questions en quiz. <b>✍️ Ardoise</b> : chaque élève dessine/écrit sur son téléphone, mosaïque des ardoises en direct (clic = zoom, cadre vert = fini). <b>📷 Photos</b> : l'élève envoie la photo de son cahier, toi tu zoomes ou tu la <b>projettes sur le tableau</b> en un clic. <b>💬 Chat modéré</b> : les messages passent par ta validation avant diffusion. <b>🎉 Quiz Party</b> (widget, menu 🪑) : le Kahoot de la classe — 5 catégories (🧮 maths générées, 🌍 géo, 🚩 drapeaux, ⚽ foot, 🎵 musique), questions projetées en ⛶ plein écran, élèves sur téléphone avec 4 boutons colorés ▲◆●■, points à la vitesse + <b>bonus de série</b>, résultat perso après chaque question, podium final. <b>🏁 Course de calcul</b> : quiz chronométré tous ensemble — points à la vitesse (500 + bonus), classement en direct, podium. <b>✍️ Ardoise guidée</b> : image de fond (figure, axe, repère) sur laquelle les élèves dessinent. <b>🏅 Badges</b> : envoyés automatiquement en fin de session (ou via le bouton) — cumul 🔰⭐🏆, 🎯 sans-faute, ✋ participation, 🚀 vainqueur de course… <b>🗂 Historique</b> (⚙ Gestion) : tous les bilans archivés, consultables, CSV. <b>🏆 Scores</b> : points automatiques (✋+1 ❓+2 📊+1 ⚡+2), cumulés de session en session, podium diffusable, RAZ. À la fin : <b>📋 bilan de session</b> (participation, questions, sondages, quiz) exportable CSV. Sections <b>⚡ Quiz flash</b> (questions auto-générées par niveau, correction automatique, scores en direct, podium, 📥 CSV), <b>☁️ Nuage de mots</b> (3 mots max/élève, nuage en direct, envoyé aux élèves à la clôture), <b>🎤 donner la parole</b> (sur chaque main levée), <b>💬 réponse privée</b>. <b>🎙 Sonomètre</b> (widget, menu 🪑) : jauge de bruit en direct, seuil réglable, et option <b>🚦 pilotage du feu diffusé</b> (trop bruyant 1,5 s → feu rouge chez tous les élèves ; calme 4 s → retour vert). <b>＋ Modèles de pages</b> : le + des onglets propose Séance connectée, Rituel, Évaluation, Îlots pré-composés. <b>🔔</b> (⚙ Gestion) : son discret optionnel sur main levée/question. Le <b>Quiz Party mémorise les questions déjà posées par classe</b> (recyclage automatique quand la banque est épuisée), et la télécommande gagne <b>⚡ Quiz</b> et <b>🎉 Party</b>. Le bilan trace l'<b>évolution de la météo 🚦</b> sur l'heure. <b>📱 Télécommande</b> (barre ⚡ → 📱) : QR à scanner avec TON téléphone — tirage, minuteur, 👀, RAZ mains/météo, ardoise, en circulant dans les rangs (jeton secret par session, ne pas projeter). <b>🎟 Étiquettes</b> (⚙ Gestion) : codes initiaux aléatoires imprimables à découper (remplacent la formule, imperméables aux fuites). La diffusion du tableau <b>compresse automatiquement les grosses images</b>. <b>⭐ Mes questions</b> (Quiz Party → ✎) : tes propres questions au format « question;A;B;C;D;n° » (2 à 4 réponses, Vrai/Faux inclus), collables depuis un tableur, jouées avec la catégorie ⭐. <b>✍️ Ardoise +</b> : couleurs et texte côté élève, 🖥 projeter une ardoise sur le tableau, ⚔️ duel de 2 ardoises, 📦 export ZIP (Prenom.jpg). <b>📚 Chapitres</b> (section ⚡ Quiz) : cible le générateur maths — 60+ familles réparties en 8 chapitres (Nombres, Fractions, Relatifs, Littéral, Équations, Géométrie, Grandeurs %, Puissances) — pour Quiz, 🏁 Course et 🎉 Quiz Party. <b>⚡ Actions rapides</b> sous l'entête : 🎡 tirage, ⏱ 5 min, 👀 attention, ✋/🚦 RAZ, ✍️ ardoise — sans ouvrir les sections. <b>⚡ Séance express</b> : la classe choisie est mémorisée <i>par page</i> ; le bouton vert de l'accueil redémarre directement dessus, avec en option un <b>🔗 code fixe</b> par classe (que les élèves gardent en favori). <b>🎙 Micro</b> : diffuse ta voix en direct sur tous les téléphones (WebRTC, HTTPS requis ; les retardataires l'entendent aussi ; bouton rouge clignotant = en direct). Interrupteurs ✋/❓/🖥/🪑 Plan/🏷 Noms/📊 Sondages/🔔 Notifs — le bouton <b>🖥 Tableau</b> diffuse la page en cours chez les élèves en <b>lecture seule</b> (copie visuelle fidèle, mise à jour ~1,5 s, vidéos remplacées par un panneau). Temps réel pair-à-pair (PeerJS), rien n’est stocké. Nécessite internet.</li>
+            <li><b>📡 Classe connectée (bêta)</b> : démarre une session → code 4 lettres + QR ; le widget 📡 lui-même est <b>invisible dans la diffusion</b> (les élèves ne voient jamais ton tableau de bord de session) ; 🖥 Tableau et 🔑 Codes sont <b>actifs par défaut</b> ; un menu <b>🏫 Classe de la session</b> permet de choisir quelle classe du Plan alimente la session (liste des noms, places, plan élève, groupes-voisins) ; les élèves ouvrent <b>Eleve.html</b>, choisissent leur nom dans cette classe (prénom déjà connecté = <b>grisé et verrouillé</b> : usurpation refusée et signalée, reconnexion légitime automatique ; ✕ pour exclure et libérer un prénom ; interrupteur <b>🔑 Codes</b> : 1re connexion avec le code initial communiqué en classe, puis <b>changement obligatoire</b> vers un mot de passe personnel — haché, conservé de session en session, modifiable par l'élève (🔑) ; <b>🔑⟲</b> côté prof pour réinitialiser un élève ou tous) et peuvent <b>lever la main</b> (le siège s’illumine ✋ sur le plan), <b>poser une question</b> (avec leur place), répondre aux <b>sondages</b> (QCM, V/F, réponse courte, vote — stats en direct + liste des non-répondants) et recevoir <b>consignes et documents</b>. <b>📢 En direct</b> : minuteur et feu tricolore affichés chez tous les élèves, <b>👀 mode attention</b> (fige les téléphones : « les yeux au tableau »). <b>🚦 Météo de compréhension</b> : chaque élève signale 🟢/🟡/🔴 — jauge en direct + liseré coloré sous les sièges du plan. <b>🎡 Tirage au sort</b> (avec ou sans remise, l'élu reçoit « C'est toi ! ») et <b>👥 groupes</b> (aléatoires ou par voisins de plan, envoyés à chacun). Bouton <b>📡 Élèves</b> dans le widget ⚡ Questions flash pour envoyer ses 9 vraies questions en quiz. <b>✍️ Ardoise</b> : chaque élève dessine/écrit sur son téléphone, mosaïque des ardoises en direct (clic = zoom, cadre vert = fini). <b>📷 Photos</b> : l'élève envoie la photo de son cahier, toi tu zoomes ou tu la <b>projettes sur le tableau</b> en un clic. <b>💬 Chat modéré</b> : les messages passent par ta validation avant diffusion. <b>🎉 Quiz Party</b> (widget, menu 🪑) : le Kahoot de la classe — 5 catégories (🧮 maths générées, 🌍 géo, 🚩 drapeaux, ⚽ foot, 🎵 musique), questions projetées en ⛶ plein écran, élèves sur téléphone avec 4 boutons colorés ▲◆●■, points à la vitesse + <b>bonus de série</b>, résultat perso après chaque question, podium final. <b>🏁 Course de calcul</b> : quiz chronométré tous ensemble — points à la vitesse (500 + bonus), classement en direct, podium. <b>✍️ Ardoise guidée</b> : image de fond (figure, axe, repère) sur laquelle les élèves dessinent. <b>🏅 Badges</b> : envoyés automatiquement en fin de session (ou via le bouton) — cumul 🔰⭐🏆, 🎯 sans-faute, ✋ participation, 🚀 vainqueur de course… <b>🗂 Historique</b> (⚙ Gestion) : tous les bilans archivés, consultables, CSV. <b>🏆 Scores</b> : points automatiques (✋+1 ❓+2 📊+1 ⚡+2), cumulés de session en session, podium diffusable, RAZ. À la fin : <b>📋 bilan de session</b> (participation, questions, sondages, quiz) exportable CSV. Sections <b>⚡ Quiz flash</b> (questions auto-générées par niveau, correction automatique, scores en direct, podium, 📥 CSV), <b>☁️ Nuage de mots</b> (3 mots max/élève, nuage en direct, envoyé aux élèves à la clôture), <b>🎤 donner la parole</b> (sur chaque main levée), <b>💬 réponse privée</b>. <b>▶ Vidéo</b> (menu 🪑) : lien YouTube <i>ou</i> bouton <b>📂 mp4</b> / glisser-déposer d’un fichier vidéo ; le fichier est mémorisé dans ce navigateur, reste local et n’est pas diffusé aux élèves (⛶ pour le plein écran). <b>🎙 Sonomètre</b> (widget, menu 🪑) : jauge de bruit en direct, seuil réglable, et option <b>🚦 pilotage du feu diffusé</b> (trop bruyant 1,5 s → feu rouge chez tous les élèves ; calme 4 s → retour vert). <b>＋ Modèles de pages</b> : le + des onglets propose Séance connectée, Rituel, Évaluation, Îlots pré-composés. <b>🔔</b> (⚙ Gestion) : son discret optionnel sur main levée/question. Le <b>Quiz Party mémorise les questions déjà posées par classe</b> (recyclage automatique quand la banque est épuisée), et la télécommande gagne <b>⚡ Quiz</b> et <b>🎉 Party</b>. Le bilan trace l'<b>évolution de la météo 🚦</b> sur l'heure. <b>📱 Télécommande</b> (barre ⚡ → 📱) : QR à scanner avec TON téléphone — tirage, minuteur, 👀, RAZ mains/météo, ardoise, en circulant dans les rangs (jeton secret par session, ne pas projeter). <b>🎟 Étiquettes</b> (⚙ Gestion) : codes initiaux aléatoires imprimables à découper (remplacent la formule, imperméables aux fuites). La diffusion du tableau <b>compresse automatiquement les grosses images</b>. <b>⭐ Mes questions</b> (Quiz Party → ✎) : tes propres questions au format « question;A;B;C;D;n° » (2 à 4 réponses, Vrai/Faux inclus), collables depuis un tableur, jouées avec la catégorie ⭐. <b>✍️ Ardoise +</b> : couleurs et texte côté élève, 🖥 projeter une ardoise sur le tableau, ⚔️ duel de 2 ardoises, 📦 export ZIP (Prenom.jpg). <b>📚 Chapitres</b> (section ⚡ Quiz) : cible le générateur maths — 60+ familles réparties en 8 chapitres (Nombres, Fractions, Relatifs, Littéral, Équations, Géométrie, Grandeurs %, Puissances) — pour Quiz, 🏁 Course et 🎉 Quiz Party. <b>⚡ Actions rapides</b> sous l'entête : 🎡 tirage, ⏱ 5 min, 👀 attention, ✋/🚦 RAZ, ✍️ ardoise — sans ouvrir les sections. <b>⚡ Séance express</b> : la classe choisie est mémorisée <i>par page</i> ; le bouton vert de l'accueil redémarre directement dessus, avec en option un <b>🔗 code fixe</b> par classe (que les élèves gardent en favori). <b>🎙 Micro</b> : diffuse ta voix en direct sur tous les téléphones (WebRTC, HTTPS requis ; les retardataires l'entendent aussi ; bouton rouge clignotant = en direct). Interrupteurs ✋/❓/🖥/🪑 Plan/🏷 Noms/📊 Sondages/🔔 Notifs — le bouton <b>🖥 Tableau</b> diffuse la page en cours chez les élèves en <b>lecture seule</b> (copie visuelle fidèle, mise à jour ~1,5 s, vidéos remplacées par un panneau). Temps réel pair-à-pair (PeerJS), rien n’est stocké. Nécessite internet.</li>
             <li>Possède ses <b>propres onglets de classes</b> (Classe 1, 2…), indépendants des pages.</li>
             <li><b>Clic gauche</b> sur un élève = croix négative (case blanc→noir, prénom <b>prononcé d'une voix grave et autoritaire</b>). <b>Clic droit</b> = croix positive (jaune→bleu→vert, sans son).</li>
             <li><b>× Retirer une croix</b> : bascule en <b>mode retrait</b> — clic gauche enlève une croix négative, clic droit une positive (sans voix). Recliquer le bouton pour revenir au mode normal.</li>
@@ -2152,6 +2168,13 @@
   wheelBg.addEventListener("click",e=>{ if(e.target===wheelBg)wheelBg.hidden=true; });
 
   // ---------- widget VIDEO ----------
+  const VDB={ db:null,
+    open(cb){ if(VDB.db)return cb(VDB.db); try{ const rq=indexedDB.open("pdc_videos",1);
+      rq.onupgradeneeded=()=>rq.result.createObjectStore("v"); rq.onsuccess=()=>{ VDB.db=rq.result; cb(VDB.db); }; rq.onerror=()=>cb(null); }catch(_){ cb(null); } },
+    put(id,blob,done){ VDB.open(db=>{ if(!db)return done&&done(false); try{ const tx=db.transaction("v","readwrite"); tx.objectStore("v").put(blob,id); tx.oncomplete=()=>done&&done(true); tx.onerror=tx.onabort=()=>done&&done(false); }catch(_){ done&&done(false); } }); },
+    get(id,cb){ VDB.open(db=>{ if(!db)return cb(null); try{ const rq=db.transaction("v").objectStore("v").get(id); rq.onsuccess=()=>cb(rq.result||null); rq.onerror=()=>cb(null); }catch(_){ cb(null); } }); },
+    del(id){ VDB.open(db=>{ if(!db)return; try{ db.transaction("v","readwrite").objectStore("v").delete(id); }catch(_){ } }); } };
+  const vidUrls=new Map();
   function ytId(url){ if(!url)return null; url=String(url).trim(); let m;
     m=url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);if(m)return m[1]; m=url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);if(m)return m[1];
     m=url.match(/\/embed\/([A-Za-z0-9_-]{6,})/);if(m)return m[1]; m=url.match(/\/shorts\/([A-Za-z0-9_-]{6,})/);if(m)return m[1];
@@ -2159,13 +2182,40 @@
   function fillVideo(w,body){
     const vw=document.createElement("div"); vw.className="vw";
     const bar=document.createElement("div"); bar.className="vw-bar";
-    const inp=document.createElement("input"); inp.type="text"; inp.placeholder="Lien YouTube…"; inp.value=w.url||"";
+    const inp=document.createElement("input"); inp.type="text"; inp.placeholder="Lien YouTube… ou 📂 mp4 →"; inp.value=w.url||"";
     const btn=document.createElement("button"); btn.className="btn sm"; btn.textContent="Charger";
     const open=document.createElement("a"); open.className="btn sm"; open.target="_blank"; open.rel="noopener"; open.textContent="Ouvrir ↗"; open.title="Ouvrir sur YouTube"; open.style.textDecoration="none"; open.style.display="none";
-    bar.appendChild(inp); bar.appendChild(btn); bar.appendChild(open);
+    const fbtn=document.createElement("button"); fbtn.className="btn sm"; fbtn.textContent="📂 mp4"; fbtn.title="Importer une vidéo depuis cet ordinateur";
+    const finp=document.createElement("input"); finp.type="file"; finp.accept="video/mp4,video/*,.mp4,.m4v,.webm"; finp.style.display="none";
+    bar.appendChild(inp); bar.appendChild(btn); bar.appendChild(fbtn); bar.appendChild(finp); bar.appendChild(open);
+    fbtn.addEventListener("click",()=>finp.click());
+    function dropLocal(){ const u=vidUrls.get(w.id); if(u)URL.revokeObjectURL(u); vidUrls.delete(w.id); if(w.vfile&&w.vfile.name)VDB.del(w.id); w.vfile=null; }
+    function showLocal(){ open.style.display="none"; frame.className="vw-frame"; frame.style.display="flex"; frame.style.flexDirection="column"; frame.style.gap="6px"; frame.innerHTML="";
+      function mount(url){ frame.innerHTML="";
+        const v=document.createElement("video"); v.src=url; v.controls=true; v.playsInline=true; v.preload="metadata"; v.className="vd-v";
+        v.addEventListener("error",()=>{ frame.innerHTML='<div class="vw-empty">Format non lisible par ce navigateur (essaie un MP4 en H.264).</div>'; });
+        const vb=document.createElement("div"); vb.className="vd-bar"; const nm=document.createElement("span"); nm.className="vd-n";
+        nm.textContent="📁 "+w.vfile.name+(w.vfile.size?" · "+(w.vfile.size/1048576).toFixed(1)+" Mo":"");
+        const rm=document.createElement("button"); rm.className="btn sm"; rm.textContent="✕ Retirer";
+        rm.addEventListener("click",()=>{ try{ v.pause(); }catch(_){ } dropLocal(); persist(); inp.value=w.url||""; show(); });
+        vb.appendChild(nm); vb.appendChild(rm); [v,vb].forEach(x=>x.addEventListener("pointerdown",e=>e.stopPropagation()));
+        frame.appendChild(v); frame.appendChild(vb); }
+      if(vidUrls.has(w.id)){ mount(vidUrls.get(w.id)); return; }
+      frame.innerHTML='<div class="vw-empty">Chargement de « '+String(w.vfile.name).replace(/</g,"&lt;")+' »…</div>';
+      VDB.get(w.id,blob=>{ if(blob){ const url=URL.createObjectURL(blob); vidUrls.set(w.id,url); mount(url); }
+        else { frame.innerHTML='<div class="vw-empty">« '+String(w.vfile.name).replace(/</g,"&lt;")+' » n’est plus en mémoire : réimporte-la avec 📂 mp4.</div>'; } }); }
+    function loadFile(file){ if(!file)return;
+      if(!/^video\//.test(file.type)&&!/\.(mp4|m4v|webm|mov)$/i.test(file.name)){ alert("Ce fichier n'est pas une vidéo."); return; }
+      const u0=vidUrls.get(w.id); if(u0)URL.revokeObjectURL(u0);
+      const url=URL.createObjectURL(file); vidUrls.set(w.id,url); w.vfile={name:file.name,size:file.size}; persist(); show();
+      VDB.put(w.id,file,ok=>{ if(!ok){ const n=frame.querySelector(".vd-n"); if(n)n.textContent+=" (non mémorisé : à réimporter après rechargement)"; } }); }
+    finp.addEventListener("change",()=>{ loadFile(finp.files[0]); finp.value=""; });
+    ["dragover","dragenter"].forEach(ev=>vw.addEventListener(ev,e=>{ e.preventDefault(); vw.classList.add("drag"); }));
+    ["dragleave","drop"].forEach(ev=>vw.addEventListener(ev,e=>{ e.preventDefault(); vw.classList.remove("drag"); }));
+    vw.addEventListener("drop",e=>{ e.stopPropagation(); const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f)loadFile(f); });
     const frame=document.createElement("div"); frame.className="vw-frame";
     vw.appendChild(bar); vw.appendChild(frame); body.appendChild(vw);
-    function show(){ const id=ytId(w.url);
+    function show(){ if(w.vfile&&w.vfile.name){ showLocal(); return; } frame.removeAttribute("style"); const id=ytId(w.url);
       if(id){
         open.href="https://www.youtube.com/watch?v="+id; open.style.display="";
         frame.className="vw-frame"; frame.innerHTML="";
@@ -2181,9 +2231,9 @@
         frame.appendChild(thumb);
       } else { frame.className="vw-empty"; frame.innerHTML='Colle un lien YouTube puis « Charger ».'; open.style.display="none"; }
     }
-    btn.addEventListener("click",()=>{ w.url=inp.value.trim(); persist(); show(); });
-    [btn,inp,open].forEach(x=>x.addEventListener("pointerdown",e=>e.stopPropagation()));
-    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault();w.url=inp.value.trim();persist();show();} });
+    btn.addEventListener("click",()=>{ dropLocal(); w.url=inp.value.trim(); persist(); show(); });
+    [btn,fbtn,inp,open].forEach(x=>x.addEventListener("pointerdown",e=>e.stopPropagation()));
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault();dropLocal();w.url=inp.value.trim();persist();show();} });
     show();
   }
 
@@ -3945,7 +3995,7 @@
   const wSearch=document.getElementById("widgetSearch"),wRecents=document.getElementById("widgetRecents"),wResults=document.getElementById("widgetResults"),wCats=document.getElementById("widgetCats");
   const WKEYS={
     plan:"élèves places tables îlots croix comportement participation classe noms",
-    video:"youtube film capsule lecture clip",
+    video:"youtube film capsule lecture clip mp4 vidéo fichier importer",
     timer:"minuteur compte à rebours temps activité sonnerie alarme",
     text:"consigne message note écrire post-it mémo",
     clock:"heure pendule horloge cadran",
@@ -4099,7 +4149,19 @@
   // ---------- contrôles globaux ----------
   document.getElementById("editPages").addEventListener("click",e=>{ editPages=!editPages; e.currentTarget.classList.toggle("primary",editPages); e.currentTarget.textContent=editPages?"Terminer":"Gérer les pages"; document.body.classList.toggle("editpages",editPages); });
   document.getElementById("expandBtn").addEventListener("click",()=>{ const p=page(); if(!p)return; snapshot(); p.expand=(((p.expand||1))%3)+1; applyCanvasSize(); canvas.querySelectorAll(".widget").forEach(el=>{ const w=p.widgets.find(x=>x.id===el.dataset.wid); if(w){ clampW(w); el.style.left=w.x+"px"; el.style.top=w.y+"px"; el.style.width=w.w+"px"; el.style.height=w.h+"px"; if(el._refit)el._refit(); } }); persist(); });
-  (function(){ const fsBtn=document.getElementById("fsBtn"); if(!fsBtn)return; function fsTarget(){ return document.querySelector(".app")||document.documentElement; } function isFs(){ return document.fullscreenElement||document.webkitFullscreenElement; } fsBtn.addEventListener("click",()=>{ try{ if(isFs()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); } else { const e=fsTarget(); (e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e); } }catch(_){ } }); function upd(){ fsBtn.textContent=isFs()?"⛶ Quitter":"⛶ Plein écran"; } document.addEventListener("fullscreenchange",upd); document.addEventListener("webkitfullscreenchange",upd); })();
+  (function(){ const fsBtn=document.getElementById("fsBtn"); if(!fsBtn)return; function fsTarget(){ return document.documentElement; } function isFs(){ return document.fullscreenElement||document.webkitFullscreenElement; } fsBtn.addEventListener("click",()=>{ try{ if(isFs()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); } else { const e=fsTarget(); (e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e); } }catch(_){ } }); function fsBar(){ let b=document.getElementById("fsBar"); if(b)return b;
+      b=document.createElement("div"); b.id="fsBar";
+      const mn=document.createElement("button"); mn.textContent="☰"; mn.title="Afficher / masquer les onglets et la barre d'outils";
+      mn.addEventListener("click",()=>document.body.classList.toggle("fsmenu"));
+      const qx=document.createElement("button"); qx.textContent="✕ Quitter"; qx.title="Quitter le plein écran (Échap)";
+      qx.addEventListener("click",()=>{ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(_){ } });
+      b.appendChild(mn); b.appendChild(qx); document.body.appendChild(b); return b; }
+    function upd(){ const on=!!isFs(); fsBtn.textContent=on?"⛶ Quitter":"⛶ Plein écran";
+      document.body.classList.toggle("fs",on); if(!on)document.body.classList.remove("fsmenu"); if(on)fsBar();
+      setTimeout(()=>{ try{ window.dispatchEvent(new Event("resize")); }catch(_){ } },80); }
+    document.addEventListener("fullscreenchange",upd); document.addEventListener("webkitfullscreenchange",upd);
+    document.addEventListener("pointerdown",e=>{ if(document.body.classList.contains("fsmenu")&&e.target.closest&&e.target.closest(".stage"))document.body.classList.remove("fsmenu"); },true);
+  })();
   (function(){ const pb=document.getElementById("presentBtn"),pe=document.getElementById("presentExit"),pr=document.getElementById("printBtn"),la=document.getElementById("lockAllBtn"),pl=document.getElementById("presentLock");
     function lockLabel(){ const ws=page().widgets,all=ws.length>0&&ws.every(x=>x.locked); if(la){ la.textContent=all?"🔓 Tout":"🔒 Tout"; la.title=all?"Tout déverrouiller":"Verrouiller / déverrouiller tous les widgets de la page"; } if(pl){ pl.textContent=all?"🔓":"🔒"; pl.classList.toggle("alllocked",all); pl.title=all?"Tout déverrouiller":"Tout verrouiller"; } }
     window._lockLbl=lockLabel;
@@ -4579,7 +4641,7 @@
         const c2=document.createElement("canvas"); c2.width=Math.max(1,Math.round(o.naturalWidth*sc)); c2.height=Math.max(1,Math.round(o.naturalHeight*sc));
         c2.getContext("2d").drawImage(o,0,0,c2.width,c2.height);
         try{ im.setAttribute("src",c2.toDataURL("image/jpeg",0.62)); }catch(_){ } }); }catch(_){ }
-    cl.querySelectorAll('.widget[data-wtype="live"]').forEach(x=>x.remove());
+    cl.querySelectorAll('.widget[data-wtype="live"],.vd-v,.vd-bar').forEach(x=>x.remove());
     cl.querySelectorAll("script").forEach(x=>x.remove());
     cl.querySelectorAll("iframe,video,audio,embed,object").forEach(x=>{ const ph=document.createElement("div"); ph.className="lv-ph"; ph.textContent="🎬 contenu diffusé en classe"; ph.style.cssText="display:flex;align-items:center;justify-content:center;height:100%;background:#e9e4d4;border-radius:8px;color:#8a8a7c;font-weight:700"; x.replaceWith(ph); });
     cl.querySelectorAll("[contenteditable]").forEach(x=>x.removeAttribute("contenteditable"));
