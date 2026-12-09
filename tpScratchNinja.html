@@ -1,1 +1,1609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP Scratch & Maths 6ème - L'Académie des Ninjas du Code</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       STYLES MANGA / SHONEN & BLOCS SCRATCH OFFICIELS
+       ========================================================================== */
+    :root {
+      --manga-ink: #111827;
+      --manga-paper: #ffffff;
+      --manga-bg: #f3f4f6;
+      --shonen-red: #ef4444;
+      --shonen-yellow: #facc15;
+      --shonen-blue: #2563eb;
+      
+      /* Couleurs officielles Scratch 3.0 */
+      --scratch-motion: #4C97FF;
+      --scratch-motion-border: #3373CC;
+      --scratch-events: #FFBF00;
+      --scratch-events-border: #CC9900;
+      --scratch-control: #FFAB19;
+      --scratch-control-border: #CF8B17;
+      --scratch-sensing: #5CB1D6;
+      --scratch-sensing-border: #2E8EB8;
+      --scratch-operators: #59C059;
+      --scratch-operators-border: #389438;
+      --scratch-variables: #FF8C1A;
+      --scratch-variables-border: #DB6E00;
+      --scratch-pen: #0FBD8C;
+      --scratch-pen-border: #0B8E69;
+    }
 
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--manga-bg);
+      color: var(--manga-ink);
+      /* Motif trame manga (halftone) léger en arrière-plan */
+      background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
+    }
+
+    .font-manga-title {
+      font-family: 'Bangers', cursive, sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .font-manga-speech {
+      font-family: 'Comic Neue', cursive, sans-serif;
+    }
+
+    /* Cases de Manga (Panels) */
+    .manga-panel {
+      background-color: var(--manga-paper);
+      border: 4px solid var(--manga-ink);
+      box-shadow: 7px 7px 0px var(--manga-ink);
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .manga-panel-header {
+      background-color: var(--manga-ink);
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+      font-family: 'Bangers', cursive, sans-serif;
+      letter-spacing: 0.06em;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid var(--manga-ink);
+    }
+
+    /* Effet trame manga dans les en-têtes ou encarts */
+    .halftone-bg {
+      background-image: radial-gradient(rgba(17, 24, 39, 0.15) 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+    }
+
+    .halftone-yellow {
+      background-color: #fef08a;
+      background-image: radial-gradient(#eab308 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+    }
+
+    /* Onomatopées Manga */
+    .onomatopoeia {
+      font-family: 'Bangers', cursive, sans-serif;
+      color: var(--shonen-yellow);
+      -webkit-text-stroke: 2px var(--manga-ink);
+      text-shadow: 3px 3px 0px var(--manga-ink);
+      user-select: none;
+      display: inline-block;
+    }
+
+    .onomatopoeia-red {
+      font-family: 'Bangers', cursive, sans-serif;
+      color: var(--shonen-red);
+      -webkit-text-stroke: 1.5px var(--manga-ink);
+      text-shadow: 2px 2px 0px var(--manga-ink);
+      user-select: none;
+      display: inline-block;
+    }
+
+    /* Bulle de dialogue Manga */
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid var(--manga-ink);
+      border-radius: 1.25rem;
+      padding: 0.85rem 1.1rem;
+      box-shadow: 4px 4px 0px var(--manga-ink);
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 10px 14px 10px 0;
+      border-style: solid;
+      border-color: transparent var(--manga-ink) transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 7px 11px 7px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+      z-index: 1;
+    }
+
+    @media (max-width: 640px) {
+      .speech-bubble::after, .speech-bubble::before {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       BLOCS SCRATCH VISUELS (FIDÈLES À SCRATCH 3.0)
+       ========================================================================== */
+    .scratch-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #ffffff;
+      user-select: none;
+      line-height: 1.25;
+    }
+
+    .sb-block {
+      position: relative;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(0,0,0,0.28);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: -1px;
+    }
+
+    /* Chapeau d'événement (Quand drapeau vert cliqué) */
+    .sb-hat {
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      padding-top: 9px;
+    }
+
+    .sb-motion { background-color: var(--scratch-motion); border-color: var(--scratch-motion-border); }
+    .sb-events { background-color: var(--scratch-events); border-color: var(--scratch-events-border); color: #111827; }
+    .sb-control { background-color: var(--scratch-control); border-color: var(--scratch-control-border); }
+    .sb-sensing { background-color: var(--scratch-sensing); border-color: var(--scratch-sensing-border); }
+    .sb-operators { background-color: var(--scratch-operators); border-color: var(--scratch-operators-border); }
+    .sb-variables { background-color: var(--scratch-variables); border-color: var(--scratch-variables-border); }
+    .sb-pen { background-color: var(--scratch-pen); border-color: var(--scratch-pen-border); }
+
+    .sb-input {
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-weight: 800;
+      border: 1px solid rgba(0,0,0,0.25);
+      display: inline-block;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .sb-dropdown {
+      background-color: rgba(0,0,0,0.18);
+      color: #ffffff;
+      border-radius: 4px;
+      padding: 1px 7px;
+      border: 1px solid rgba(255,255,255,0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sb-events .sb-dropdown {
+      color: #111827;
+      background-color: rgba(255,255,255,0.45);
+      border-color: rgba(0,0,0,0.25);
+    }
+
+    .sb-reporter {
+      border-radius: 999px;
+      padding: 2px 9px;
+      border: 1px solid rgba(0,0,0,0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+    }
+
+    .sb-boolean {
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+      padding: 3px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+    }
+
+    .sb-color-swatch {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #ffffff;
+      vertical-align: middle;
+    }
+
+    /* Bloc C (Boucle Répéter / Si alors) */
+    .sb-c-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: -1px;
+    }
+    .sb-c-top {
+      border-bottom-left-radius: 0;
+    }
+    .sb-c-body {
+      border-left: 14px solid var(--scratch-control);
+      padding-left: 6px;
+      padding-top: 3px;
+      padding-bottom: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 26px;
+    }
+    .sb-c-mid {
+      border-radius: 0 6px 6px 0;
+      min-width: 110px;
+    }
+    .sb-c-bottom {
+      height: 15px;
+      min-width: 110px;
+      background-color: var(--scratch-control);
+      border: 1.5px solid var(--scratch-control-border);
+      border-top: none;
+      border-radius: 0 6px 6px 6px;
+    }
+
+    /* Champs de réponse élève */
+    .ninja-input {
+      border: 2.5px solid var(--manga-ink);
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.45rem;
+      font-weight: 700;
+      text-align: center;
+      background-color: #fefce8;
+      transition: all 0.2s;
+    }
+    .ninja-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      box-shadow: 3px 3px 0px var(--shonen-blue);
+    }
+    .ninja-input.correct {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d;
+    }
+    .ninja-input.incorrect {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d;
+    }
+
+    /* Explications détaillées révélées lors de la vérification */
+    .explanation-box {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      margin-top: 0.4rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.5rem;
+      border-left: 4px solid #2563eb;
+      background-color: #eff6ff;
+      color: #1e3a8a;
+    }
+    .explanation-box.is-error {
+      border-left-color: #dc2626;
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+    .explanation-box.is-success {
+      border-left-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #14532d;
+    }
+
+    /* Case à cocher style Ninja */
+    .ninja-checkbox {
+      width: 1.3rem;
+      height: 1.3rem;
+      accent-color: var(--shonen-red);
+      border: 2px solid var(--manga-ink);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       MISE EN PAGE SPÉCIALE IMPRESSION A4 (@media print)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 11mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 10pt;
+        line-height: 1.32;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .manga-panel {
+        box-shadow: none !important;
+        border: 2.5px solid #000000 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14px !important;
+      }
+
+      .manga-panel-header {
+        background-color: #111827 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 4px 10px !important;
+        font-size: 12.5pt !important;
+      }
+
+      .sb-block, .sb-c-body, .sb-c-bottom, .sb-c-mid, .sb-reporter, .sb-boolean, .sb-color-swatch {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none !important;
+      }
+
+      .halftone-yellow, .halftone-bg {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .ninja-input {
+        border: 1.5px solid #000000 !important;
+        background-color: #ffffff !important;
+        min-height: 22px;
+      }
+
+      .speech-bubble {
+        box-shadow: none !important;
+        border: 2px solid #000000 !important;
+      }
+
+      .onomatopoeia, .onomatopoeia-red {
+        text-shadow: none !important;
+        -webkit-text-stroke: 1px #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- ========================================================================
+       BARRE D'OUTILS INTERACTIVE FLOTTANTE (MASQUÉE À L'IMPRESSION)
+       ======================================================================== -->
+  <header class="no-print sticky top-0 z-50 bg-gray-900 text-white border-b-4 border-yellow-400 shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Compteur XP et Rang Ninja -->
+      <div class="flex items-center gap-3">
+        <div class="bg-yellow-400 text-gray-900 font-manga-title text-xl px-3 py-1 rounded border-2 border-white transform -rotate-2">
+          RANG : <span id="ninja-rank">ASPIRANT</span>
+        </div>
+        <div class="text-sm font-bold">
+          <span class="text-yellow-400" id="xp-display">0</span> / <span id="xp-max">200</span> XP
+          <div class="w-28 sm:w-40 h-2.5 bg-gray-700 rounded-full overflow-hidden border border-gray-500 mt-0.5">
+            <div id="xp-bar" class="h-full bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation rapide Dojos -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-xs font-extrabold">
+        <a href="#dojo-1" class="px-2 py-1 rounded bg-gray-800 hover:bg-blue-600 transition">Dojo 1</a>
+        <a href="#dojo-2" class="px-2 py-1 rounded bg-gray-800 hover:bg-emerald-600 transition">Dojo 2</a>
+        <a href="#dojo-3" class="px-2 py-1 rounded bg-gray-800 hover:bg-purple-600 transition">Dojo 3</a>
+        <a href="#dojo-4" class="px-2 py-1 rounded bg-gray-800 hover:bg-red-600 transition">Dojo 4</a>
+        <a href="#dojo-5" class="px-2 py-1 rounded bg-gray-800 hover:bg-amber-600 transition">Dojo 5</a>
+        <a href="#dojo-6" class="px-2 py-1 rounded bg-gray-800 hover:bg-yellow-500 hover:text-black transition">Dojo 6</a>
+      </nav>
+
+      <!-- Boutons d'action -->
+      <div class="flex items-center gap-2">
+        <button onclick="checkAllAnswers()" class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-lg border-2 border-white shadow transition transform active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>⚡</span> Corriger & Calculer mes XP
+        </button>
+        <button onclick="resetForm()" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-lg border border-gray-500 transition cursor-pointer" title="Réinitialiser toutes les réponses">
+          ↺
+        </button>
+        <button onclick="window.print()" class="bg-yellow-400 hover:bg-yellow-300 text-gray-950 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-lg border-2 border-white shadow transition transform active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>🖨️</span> Imprimer A4
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Message de feedback interactif (remplace alert) -->
+  <div id="feedback-banner" class="no-print hidden max-w-5xl mx-auto mt-4 px-4">
+    <div id="feedback-content" class="manga-panel p-4 bg-yellow-100 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span id="feedback-emoji" class="text-3xl">🥷</span>
+        <div>
+          <h3 id="feedback-title" class="font-manga-title text-2xl text-gray-900"></h3>
+          <p id="feedback-text" class="text-sm font-semibold text-gray-800"></p>
+        </div>
+      </div>
+      <button onclick="document.getElementById('feedback-banner').classList.add('hidden')" class="font-bold text-gray-700 hover:text-black px-2.5 py-1 border-2 border-gray-900 rounded bg-white cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CONTENEUR PRINCIPAL DE LA FICHE DE TP (FORMAT A4 MULTI-PAGES)
+       ======================================================================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+
+    <!-- EN-TÊTE MANGA / CARTOUCHE ÉLÈVE -->
+    <section class="manga-panel overflow-hidden">
+      <div class="halftone-yellow p-4 sm:p-6 border-b-4 border-gray-900 relative">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-block bg-red-600 text-white font-extrabold text-xs uppercase tracking-wider px-2.5 py-1 rounded border-2 border-gray-900 mb-2 transform -rotate-1">
+              Grand Tournoi Mathématiques & Algorithmique • Classe de 6ème
+            </div>
+            <h1 class="font-manga-title text-4xl sm:text-5xl text-gray-900 leading-none tracking-wide">
+              L'ACADÉMIE DES NINJAS DU CODE !
+            </h1>
+            <p class="font-bold text-gray-800 mt-1 text-sm sm:text-base">
+              6 Dojos d'entraînement intensif pour dompter <span class="bg-orange-500 text-white px-1.5 py-0.5 rounded border border-gray-900">Scratch 3.0</span> et les Mathématiques !
+            </p>
+          </div>
+
+          <!-- Encadré Nom / Prénom / Classe (idéal pour l'impression) -->
+          <div class="bg-white border-3 border-gray-900 p-3 rounded-lg shadow-[4px_4px_0px_#111827] min-w-[250px] space-y-2 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <label for="student-name" class="font-extrabold">Apprenti Ninja :</label>
+              <input id="student-name" type="text" placeholder="Prénom & Nom" class="border-b-2 border-gray-900 px-1.5 py-0.5 w-36 font-semibold focus:outline-none bg-yellow-50">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label for="student-class" class="font-extrabold">Clan (Classe) :</label>
+              <input id="student-class" type="text" placeholder="6ème ..." class="border-b-2 border-gray-900 px-1.5 py-0.5 w-24 font-semibold focus:outline-none bg-yellow-50">
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs text-gray-600 font-bold pt-0.5">
+              <span>Objectif : 200 XP</span>
+              <span>Durée : 1h30 à 2h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onomatopée décorative -->
+        <div class="hidden sm:block absolute right-64 bottom-2 onomatopoeia text-3xl transform rotate-6 pointer-events-none">
+          JUTSU!!
+        </div>
+      </div>
+
+      <!-- Introduction avec Maître Sensei Kōdo (SVG Avatar Manga) -->
+      <div class="p-4 bg-white flex flex-col sm:flex-row items-center gap-4">
+        <div class="shrink-0 w-20 h-20 rounded-full border-3 border-gray-900 bg-blue-100 overflow-hidden flex items-center justify-center shadow-[3px_3px_0px_#111827]">
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="Maître Sensei Kōdo">
+            <circle cx="50" cy="50" r="48" fill="#dbeafe"/>
+            <polygon points="15,45 10,20 30,30 40,10 52,26 68,8 74,28 92,22 84,46" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+            <path d="M26,42 Q26,82 50,86 Q74,82 74,42 Z" fill="#fed7aa" stroke="#111827" stroke-width="2.5"/>
+            <rect x="23" y="34" width="54" height="13" rx="3" fill="#dc2626" stroke="#111827" stroke-width="2.5"/>
+            <rect x="37" y="36" width="26" height="9" rx="2" fill="#cbd5e1" stroke="#111827" stroke-width="1.5"/>
+            <circle cx="50" cy="40.5" r="2" fill="#111827"/>
+            <path d="M33,56 L44,59 L34,62 Z" fill="#111827"/>
+            <path d="M67,56 L56,59 L66,62 Z" fill="#111827"/>
+            <line x1="31" y1="52" x2="45" y2="56" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+            <line x1="69" y1="52" x2="55" y2="56" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41,71 Q50,78 59,71" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22,95 L32,82 L50,90 L68,82 L78,95 Z" fill="#1e3a8a" stroke="#111827" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <div class="speech-bubble flex-1 font-manga-speech text-base sm:text-lg">
+          <p class="font-bold text-gray-900">
+            « Yosh ! Bienvenue dans les <strong>6 Dojos de l'Académie</strong> ! Chaque Dojo te fait gagner des points d'expérience (XP). Résous d'abord les énigmes mathématiques sur ta fiche, clique sur <em>"Corriger & Calculer mes XP"</em> pour vérifier tes calculs, puis programme chaque technique sur Scratch ! »
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DOJO 1 : L'ART DU REPÉRAGE (COORDONNÉES X, Y & DÉPLACEMENTS RELATIFS)
+         ====================================================================== -->
+    <article id="dojo-1" class="manga-panel">
+      <div class="manga-panel-header">
+        <div class="flex items-center gap-2">
+          <span class="bg-blue-500 text-white text-sm font-sans font-extrabold px-2.5 py-0.5 rounded border-2 border-white">DOJO 1</span>
+          <span>L'ART DU REPÉRAGE (COORDONNÉES X, Y)</span>
+        </div>
+        <span class="text-yellow-400 text-lg">★ 40 XP</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Explication & Rappel Maths -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-blue-50 border-2 border-blue-900 rounded-lg p-3">
+              <h3 class="font-extrabold text-blue-950 text-sm uppercase flex items-center gap-1.5">
+                <span>📜</span> Parchemin du Savoir : Repère orthogonal & Déplacements
+              </h3>
+              <ul class="text-xs sm:text-sm text-gray-800 list-disc list-inside mt-1 space-y-1">
+                <li><strong>Coordonnées absolues (x ; y)</strong> : le centre est <strong>(0 ; 0)</strong>. L'axe horizontal <strong>x</strong> va de <strong>-240</strong> (gauche) à <strong>+240</strong> (droite). L'axe vertical <strong>y</strong> va de <strong>-180</strong> (bas) à <strong>+180</strong> (haut).</li>
+                <li><strong>Déplacements relatifs</strong> : <span class="sb-block sb-motion text-xs py-0.5 px-2">ajouter <span class="sb-input">40</span> à x</span> déplace vers la droite (+40), tandis qu'un nombre négatif (ex: <code class="font-bold">-40</code>) déplace vers la gauche.</li>
+              </ul>
+            </div>
+
+            <!-- Question 1.a : Lecture des 5 points -->
+            <div class="border-2 border-gray-900 rounded-lg p-3 bg-white">
+              <p class="font-bold text-sm mb-2">
+                <span class="bg-gray-900 text-white px-2 py-0.5 rounded text-xs mr-1">1.a</span>
+                Lis sur la carte ci-contre les coordonnées des 5 lieux stratégiques :
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                <div class="bg-red-50 border border-red-300 p-2 rounded flex items-center justify-between">
+                  <span class="font-bold text-red-700">📜 Parchemin A :</span>
+                  <span>( <input type="number" data-answer="120" data-xp="3" data-exp="A est à 120 unités à droite sur l'axe x." class="ninja-input w-14 text-xs" placeholder="x"> ; <input type="number" data-answer="100" data-xp="3" data-exp="A est à 100 unités vers le haut sur l'axe y." class="ninja-input w-14 text-xs" placeholder="y"> )</span>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-300 p-2 rounded flex items-center justify-between">
+                  <span class="font-bold text-emerald-700">📜 Parchemin B :</span>
+                  <span>( <input type="number" data-answer="-160" data-xp="3" data-exp="B est à gauche de 0 : x = -160." class="ninja-input w-14 text-xs" placeholder="x"> ; <input type="number" data-answer="60" data-xp="3" data-exp="B est au-dessus de 0 : y = 60." class="ninja-input w-14 text-xs" placeholder="y"> )</span>
+                </div>
+                <div class="bg-amber-50 border border-amber-400 p-2 rounded flex items-center justify-between">
+                  <span class="font-bold text-amber-800">💥 Piège C :</span>
+                  <span>( <input type="number" data-answer="-80" data-xp="3" data-exp="C est à gauche de 0 : x = -80." class="ninja-input w-14 text-xs" placeholder="x"> ; <input type="number" data-answer="-120" data-xp="3" data-exp="C est en dessous de 0 : y = -120." class="ninja-input w-14 text-xs" placeholder="y"> )</span>
+                </div>
+                <div class="bg-rose-50 border border-rose-300 p-2 rounded flex items-center justify-between">
+                  <span class="font-bold text-rose-700">💥 Piège D :</span>
+                  <span>( <input type="number" data-answer="160" data-xp="3" data-exp="D est à droite de 0 : x = 160." class="ninja-input w-14 text-xs" placeholder="x"> ; <input type="number" data-answer="-80" data-xp="3" data-exp="D est en dessous de 0 : y = -80." class="ninja-input w-14 text-xs" placeholder="y"> )</span>
+                </div>
+                <div class="sm:col-span-2 bg-purple-50 border border-purple-300 p-2 rounded flex items-center justify-between">
+                  <span class="font-bold text-purple-700">🌀 Portail Secret E (sur l'axe vertical) :</span>
+                  <span>( <input type="number" data-answer="0" data-xp="3" data-exp="E est pile sur l'axe vertical, donc x = 0." class="ninja-input w-14 text-xs" placeholder="x"> ; <input type="number" data-answer="140" data-xp="3" data-exp="E est à 140 unités vers le haut : y = 140." class="ninja-input w-14 text-xs" placeholder="y"> )</span>
+                </div>
+              </div>
+              <div id="exp-dojo1a" class="explanation-box hidden"></div>
+            </div>
+          </div>
+
+          <!-- Repère SVG interactif / imprimable à 5 points -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="border-3 border-gray-900 rounded-lg overflow-hidden bg-white shadow-[4px_4px_0px_#111827] w-full max-w-[360px]">
+              <svg viewBox="-260 -205 520 410" class="w-full h-auto block" aria-label="Repère de la scène Scratch avec 5 points">
+                <rect x="-240" y="-180" width="480" height="360" fill="#f8fafc" stroke="#111827" stroke-width="3"/>
+                
+                <!-- Grille tous les 40 pixels -->
+                <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4">
+                  <line x1="-200" y1="-180" x2="-200" y2="180"/><line x1="-160" y1="-180" x2="-160" y2="180"/>
+                  <line x1="-120" y1="-180" x2="-120" y2="180"/><line x1="-80" y1="-180" x2="-80" y2="180"/>
+                  <line x1="-40" y1="-180" x2="-40" y2="180"/><line x1="40" y1="-180" x2="40" y2="180"/>
+                  <line x1="80" y1="-180" x2="80" y2="180"/><line x1="120" y1="-180" x2="120" y2="180"/>
+                  <line x1="160" y1="-180" x2="160" y2="180"/><line x1="200" y1="-180" x2="200" y2="180"/>
+                  <line x1="-240" y1="-140" x2="240" y2="-140"/><line x1="-240" y1="-100" x2="240" y2="-100"/>
+                  <line x1="-240" y1="-60" x2="240" y2="-60"/><line x1="-240" y1="-20" x2="240" y2="-20"/>
+                  <line x1="-240" y1="20" x2="240" y2="20"/><line x1="-240" y1="60" x2="240" y2="60"/>
+                  <line x1="-240" y1="100" x2="240" y2="100"/><line x1="-240" y1="140" x2="240" y2="140"/>
+                </g>
+
+                <!-- Axes X et Y -->
+                <line x1="-240" y1="0" x2="240" y2="0" stroke="#2563eb" stroke-width="3"/>
+                <polygon points="240,0 228,-6 228,6" fill="#2563eb"/>
+                <line x1="0" y1="180" x2="0" y2="-180" stroke="#dc2626" stroke-width="3"/>
+                <polygon points="0,-180 -6,-168 6,-168" fill="#dc2626"/>
+
+                <text x="220" y="-10" font-size="16" font-weight="bold" fill="#2563eb">x</text>
+                <text x="10" y="-162" font-size="16" font-weight="bold" fill="#dc2626">y</text>
+                <text x="6" y="16" font-size="13" font-weight="bold" fill="#111827">0</text>
+
+                <!-- Graduations -->
+                <text x="120" y="16" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">120</text>
+                <text x="160" y="-6" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">160</text>
+                <text x="-160" y="16" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">-160</text>
+                <text x="-80" y="-6" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">-80</text>
+                <text x="-14" y="-96" font-size="11" font-weight="bold" fill="#334155" text-anchor="end">100</text>
+                <text x="14" y="-56" font-size="11" font-weight="bold" fill="#334155" text-anchor="start">60</text>
+                <text x="-14" y="-136" font-size="11" font-weight="bold" fill="#334155" text-anchor="end">140</text>
+                <text x="-14" y="84" font-size="11" font-weight="bold" fill="#334155" text-anchor="end">-80</text>
+                <text x="14" y="124" font-size="11" font-weight="bold" fill="#334155" text-anchor="start">-120</text>
+
+                <!-- Pointillés de lecture -->
+                <line x1="120" y1="0" x2="120" y2="-100" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="0" y1="-100" x2="120" y2="-100" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="-160" y1="0" x2="-160" y2="-60" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="0" y1="-60" x2="-160" y2="-60" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="-80" y1="0" x2="-80" y2="120" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="0" y1="120" x2="-80" y2="120" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="160" y1="0" x2="160" y2="80" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="0" y1="80" x2="160" y2="80" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+                <!-- Points -->
+                <circle cx="120" cy="-100" r="7" fill="#ef4444" stroke="#111827" stroke-width="2"/>
+                <text x="131" y="-104" font-size="15" font-weight="900" fill="#b91c1c">A</text>
+
+                <circle cx="-160" cy="-60" r="7" fill="#10b981" stroke="#111827" stroke-width="2"/>
+                <text x="-183" y="-64" font-size="15" font-weight="900" fill="#047857">B</text>
+
+                <circle cx="-80" cy="120" r="7" fill="#f59e0b" stroke="#111827" stroke-width="2"/>
+                <text x="-102" y="135" font-size="15" font-weight="900" fill="#b45309">C</text>
+
+                <circle cx="160" cy="80" r="7" fill="#f43f5e" stroke="#111827" stroke-width="2"/>
+                <text x="171" y="85" font-size="15" font-weight="900" fill="#be123c">D</text>
+
+                <circle cx="0" cy="-140" r="7" fill="#9333ea" stroke="#111827" stroke-width="2"/>
+                <text x="12" y="-136" font-size="15" font-weight="900" fill="#6b21a8">E</text>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-gray-600 mt-1">1 carreau de grille = 40 pas sur Scratch.</span>
+          </div>
+        </div>
+
+        <!-- Question 1.b : Calcul des déplacements relatifs -->
+        <div class="border-2 border-gray-900 rounded-lg p-3 bg-yellow-50/60 space-y-2">
+          <p class="font-bold text-sm">
+            <span class="bg-gray-900 text-white px-2 py-0.5 rounded text-xs mr-1">1.b</span>
+            Déplacements relatifs : Ton ninja est sur le <strong>Parchemin B (-160 ; 60)</strong> et veut rejoindre le <strong>Parchemin A (120 ; 100)</strong> sans se téléporter, en utilisant les blocs <code class="bg-white px-1 border border-gray-400 rounded">ajouter ... à x</code> et <code class="bg-white px-1 border border-gray-400 rounded">ajouter ... à y</code>. Quelles valeurs doit-il écrire ?
+          </p>
+          <div class="flex flex-wrap items-center gap-4 text-sm pt-1">
+            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded border border-gray-400">
+              <span>Ajouter</span>
+              <input type="number" data-answer="280" data-xp="5" data-exp="Pour aller de x = -160 à x = 120, on parcourt 160 + 120 = +280 pas vers la droite." class="ninja-input w-16 text-sm" placeholder="?">
+              <span>à <strong>x</strong></span>
+            </div>
+            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded border border-gray-400">
+              <span>Ajouter</span>
+              <input type="number" data-answer="40" data-xp="5" data-exp="Pour monter de y = 60 à y = 100, on ajoute 100 - 60 = +40 pas vers le haut." class="ninja-input w-16 text-sm" placeholder="?">
+              <span>à <strong>y</strong></span>
+            </div>
+          </div>
+          <div id="exp-dojo1b" class="explanation-box hidden"></div>
+        </div>
+
+        <!-- Défi pratique Scratch Dojo 1 -->
+        <div class="bg-gray-50 border-2 border-dashed border-gray-900 rounded-lg p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="onomatopoeia-red text-xl">SHUNSHIN!</span>
+              <h4 class="font-extrabold text-gray-900 text-sm">Action sur Scratch : Parcours sans toucher les pièges !</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-700">
+              Programme ton lutin pour qu'il parte du centre <strong>(0 ; 0)</strong>, passe par <strong>B</strong>, glisse jusqu'à <strong>A</strong> en utilisant ton calcul de la question 1.b, puis termine sur le <strong>Portail E (0 ; 140)</strong> sans toucher les pièges C et D !
+            </p>
+            <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-800 cursor-pointer pt-1">
+              <input type="checkbox" class="ninja-checkbox task-check">
+              <span>J'ai programmé et testé le parcours complet B → A → E sur Scratch !</span>
+            </label>
+          </div>
+
+          <div class="scratch-stack shrink-0">
+            <div class="sb-block sb-events sb-hat">
+              Quand <span class="text-emerald-600 text-base">⚑</span> est cliqué
+            </div>
+            <div class="sb-block sb-motion">
+              aller à x: <span class="sb-input">0</span> y: <span class="sb-input">0</span>
+            </div>
+            <div class="sb-block sb-motion">
+              glisser en <span class="sb-input">1</span> s à x: <span class="sb-input">-160</span> y: <span class="sb-input">60</span>
+            </div>
+            <div class="sb-block sb-motion">
+              ajouter <span class="sb-input">280</span> à x
+            </div>
+            <div class="sb-block sb-motion">
+              ajouter <span class="sb-input">40</span> à y
+            </div>
+            <div class="sb-block sb-motion">
+              glisser en <span class="sb-input">1</span> s à x: <span class="sb-input">0</span> y: <span class="sb-input">140</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 2 : LA VOIE DES ANGLES ET DES POLYGONES RÉGULIERS
+         ====================================================================== -->
+    <article id="dojo-2" class="manga-panel page-break-before">
+      <div class="manga-panel-header">
+        <div class="flex items-center gap-2">
+          <span class="bg-emerald-500 text-gray-950 text-sm font-sans font-extrabold px-2.5 py-0.5 rounded border-2 border-white">DOJO 2</span>
+          <span>LA VOIE DES ANGLES ET DES POLYGONES</span>
+        </div>
+        <span class="text-yellow-400 text-lg">★ 45 XP</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <!-- Explication visuelle angle intérieur vs extérieur -->
+        <div class="bg-amber-50 border-2 border-amber-600 rounded-lg p-3 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-8 text-xs sm:text-sm text-gray-900 space-y-1.5">
+            <h3 class="font-extrabold text-amber-900 uppercase flex items-center gap-1.5">
+              <span>📐</span> Le Secret de l'Angle de Rotation (Angle Extérieur)
+            </h3>
+            <p>
+              Quand ton lutin avance tout droit, il regarde devant lui (ligne pointillée). Pour tourner et tracer le côté suivant d'un polygone régulier, il tourne de <strong>l'angle extérieur</strong> (en rouge sur le schéma), et non de l'angle intérieur (en bleu) !
+            </p>
+            <p>
+              Comme il fait un <strong>tour complet de 360°</strong> pour revenir à son point de départ :
+              <span class="bg-yellow-200 px-2 py-0.5 rounded font-extrabold border border-amber-700 inline-block mt-1">Angle de rotation = 360° ÷ Nombre de côtés</span>
+            </p>
+            <p class="text-xs text-gray-700 italic">
+              Rappel : Active l'extension <strong>Stylo</strong> (bouton bleu tout en bas à gauche de Scratch) pour tracer les figures.
+            </p>
+          </div>
+
+          <!-- Schéma SVG Angle Intérieur vs Angle Extérieur -->
+          <div class="md:col-span-4 flex justify-center">
+            <div class="bg-white border-2 border-gray-900 rounded p-2 text-center">
+              <svg viewBox="0 0 220 115" class="w-48 h-auto mx-auto" aria-label="Différence angle intérieur et angle extérieur">
+                <!-- Triangle base -->
+                <line x1="20" y1="90" x2="130" y2="90" stroke="#111827" stroke-width="3"/>
+                <line x1="130" y1="90" x2="75" y2="15" stroke="#111827" stroke-width="3"/>
+                <!-- Prolongement direction initiale -->
+                <line x1="130" y1="90" x2="205" y2="90" stroke="#64748b" stroke-width="2" stroke-dasharray="4,4"/>
+                <polygon points="205,90 196,86 196,94" fill="#64748b"/>
+                <!-- Angle intérieur 60° -->
+                <path d="M 105,90 A 25,25 0 0,1 115,70" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+                <text x="82" y="82" font-size="11" font-weight="bold" fill="#2563eb">60° (int.)</text>
+                <!-- Angle extérieur 120° -->
+                <path d="M 160,90 A 30,30 0 0,0 112,66" fill="none" stroke="#dc2626" stroke-width="3"/>
+                <text x="145" y="62" font-size="11" font-weight="bold" fill="#dc2626">120° (rotation)</text>
+              </svg>
+              <span class="text-[11px] font-bold text-gray-700">60° + 120° = 180° (angle plat)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tableau récapitulatif complet des 5 figures à compléter -->
+        <div class="border-2 border-gray-900 rounded-lg overflow-hidden bg-white">
+          <div class="bg-gray-900 text-white px-3 py-1.5 text-xs sm:text-sm font-extrabold flex items-center justify-between">
+            <span>2.a Complète le Grimoire des Polygones et du Shuriken :</span>
+            <span class="text-yellow-400">5 figures à maîtriser</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-gray-100 border-b-2 border-gray-900 font-extrabold text-gray-900">
+                  <th class="p-2.5 border-r border-gray-300">Sceau Géométrique</th>
+                  <th class="p-2.5 border-r border-gray-300 text-center">Nombre de côtés</th>
+                  <th class="p-2.5 border-r border-gray-300 text-center">Bloc Répéter ... fois</th>
+                  <th class="p-2.5 border-r border-gray-300 text-center">Calcul (360° ÷ côtés)</th>
+                  <th class="p-2.5 border-r border-gray-300 text-center">Angle de rotation (°)</th>
+                  <th class="p-2.5 text-center">Tracé sur Scratch</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-300">
+                <!-- Carré -->
+                <tr>
+                  <td class="p-2.5 border-r border-gray-300 font-bold flex items-center gap-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="#2563eb" stroke-width="2.5"/></svg>
+                    <span>Carré</span>
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-bold">4</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="4" data-xp="2" data-exp="Un carré a 4 côtés, donc on répète 4 fois." class="ninja-input w-14 text-xs">
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-mono text-xs text-gray-600">360 ÷ 4</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="90" data-xp="4" data-exp="360 ÷ 4 = 90° (angle droit)." class="ninja-input w-16 text-xs"> °
+                  </td>
+                  <td class="p-2.5 text-center"><input type="checkbox" class="ninja-checkbox task-check"></td>
+                </tr>
+
+                <!-- Triangle équilatéral -->
+                <tr class="bg-red-50/40">
+                  <td class="p-2.5 border-r border-gray-300 font-bold flex items-center gap-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="12,3 22,20 2,20" fill="none" stroke="#dc2626" stroke-width="2.5"/></svg>
+                    <span>Triangle équilatéral</span>
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-bold">3</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="3" data-xp="2" data-exp="Un triangle a 3 côtés, donc on répète 3 fois." class="ninja-input w-14 text-xs">
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-mono text-xs text-gray-600">360 ÷ 3</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="120" data-xp="6" data-exp="Piège classique ! L'angle extérieur vaut 360 ÷ 3 = 120° (et non 60°)." class="ninja-input w-16 text-xs"> °
+                  </td>
+                  <td class="p-2.5 text-center"><input type="checkbox" class="ninja-checkbox task-check"></td>
+                </tr>
+
+                <!-- Hexagone régulier -->
+                <tr>
+                  <td class="p-2.5 border-r border-gray-300 font-bold flex items-center gap-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="#059669" stroke-width="2.5"/></svg>
+                    <span>Hexagone régulier</span>
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-bold">6</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="6" data-xp="2" data-exp="Un hexagone possède 6 côtés." class="ninja-input w-14 text-xs">
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-mono text-xs text-gray-600">360 ÷ 6</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="60" data-xp="6" data-exp="360 ÷ 6 = 60°." class="ninja-input w-16 text-xs"> °
+                  </td>
+                  <td class="p-2.5 text-center"><input type="checkbox" class="ninja-checkbox task-check"></td>
+                </tr>
+
+                <!-- Octogone régulier -->
+                <tr>
+                  <td class="p-2.5 border-r border-gray-300 font-bold flex items-center gap-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="none" stroke="#d97706" stroke-width="2.5"/></svg>
+                    <span>Octogone régulier</span>
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-bold">8</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="8" data-xp="2" data-exp="Un octogone possède 8 côtés." class="ninja-input w-14 text-xs">
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-mono text-xs text-gray-600">360 ÷ 8</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="45" data-xp="8" data-exp="360 ÷ 8 = 45° (la moitié de 90°)." class="ninja-input w-16 text-xs"> °
+                  </td>
+                  <td class="p-2.5 text-center"><input type="checkbox" class="ninja-checkbox task-check"></td>
+                </tr>
+
+                <!-- Shuriken à 5 branches -->
+                <tr class="bg-purple-50/40">
+                  <td class="p-2.5 border-r border-gray-300 font-bold flex items-center gap-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="12,1 15,9 23,9 17,14 19,22 12,17 5,22 7,14 1,9 9,9" fill="none" stroke="#7c3aed" stroke-width="2"/></svg>
+                    <span>Shuriken (5 branches)</span>
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-bold">5</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="5" data-xp="3" data-exp="L'étoile à 5 branches se trace en 5 segments." class="ninja-input w-14 text-xs">
+                  </td>
+                  <td class="p-2.5 border-r border-gray-300 text-center font-mono text-xs text-gray-600">720 ÷ 5 (2 tours)</td>
+                  <td class="p-2.5 border-r border-gray-300 text-center">
+                    <input type="number" data-answer="144" data-xp="10" data-exp="Pour croiser les branches, on fait 2 tours complets : 720 ÷ 5 = 144°." class="ninja-input w-16 text-xs"> °
+                  </td>
+                  <td class="p-2.5 text-center"><input type="checkbox" class="ninja-checkbox task-check"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="exp-dojo2" class="explanation-box hidden m-3"></div>
+        </div>
+
+        <!-- Modèle de blocs Scratch Dojo 2 -->
+        <div class="bg-gray-50 border-2 border-dashed border-gray-900 rounded-lg p-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs sm:text-sm text-gray-800 space-y-1">
+            <p class="font-extrabold text-gray-900">💡 Script modèle du Sceau Géométrique :</p>
+            <p>Assigne une touche différente à chaque figure (ex: <code class="bg-white px-1 border rounded">1</code> pour le carré, <code class="bg-white px-1 border rounded">2</code> pour le triangle, <code class="bg-white px-1 border rounded">3</code> pour l'hexagone, <code class="bg-white px-1 border rounded">4</code> pour l'octogone et <code class="bg-white px-1 border rounded">5</code> pour le shuriken).</p>
+            <p class="text-xs text-gray-600">Conseil : Réduis le nombre de pas à <strong>60</strong> pour l'octogone afin qu'il ne sorte pas de l'écran !</p>
+          </div>
+
+          <div class="scratch-stack shrink-0">
+            <div class="sb-block sb-events sb-hat">
+              Quand la touche <span class="sb-dropdown">espace ▾</span> est pressée
+            </div>
+            <div class="sb-block sb-pen">effacer tout</div>
+            <div class="sb-block sb-pen">stylo en position d'écriture</div>
+            <div class="sb-c-wrapper">
+              <div class="sb-block sb-control sb-c-top">
+                répéter <span class="sb-input">?</span> fois
+              </div>
+              <div class="sb-c-body">
+                <div class="sb-block sb-motion">avancer de <span class="sb-input">80</span> pas</div>
+                <div class="sb-block sb-motion">tourner ↻ de <span class="sb-input">?</span> degrés</div>
+              </div>
+              <div class="sb-c-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 3 : LES MULTIPLES ET PÉRIMÈTRES (BOUCLES & VARIABLES)
+         ====================================================================== -->
+    <article id="dojo-3" class="manga-panel">
+      <div class="manga-panel-header">
+        <div class="flex items-center gap-2">
+          <span class="bg-purple-600 text-white text-sm font-sans font-extrabold px-2.5 py-0.5 rounded border-2 border-white">DOJO 3</span>
+          <span>LES MULTIPLES ET PÉRIMÈTRES (SPIRALE NINJA)</span>
+        </div>
+        <span class="text-yellow-400 text-lg">★ 30 XP</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-purple-50 border-2 border-purple-900 rounded-lg p-3 text-xs sm:text-sm">
+              <h3 class="font-extrabold text-purple-950 uppercase flex items-center gap-1.5">
+                <span>🌀</span> Le Tourbillon de Rasengan (Croissance linéaire)
+              </h3>
+              <p class="mt-1 text-gray-800">
+                Pour dessiner une <strong>spirale carrée</strong>, le lutin tourne toujours de <strong>90°</strong>, mais il avance un peu plus loin à chaque segment grâce à une variable <span class="sb-reporter sb-variables text-white font-bold">longueur</span> qui augmente de <strong>15 pas</strong> à chaque étape !
+              </p>
+            </div>
+
+            <!-- Exercice 3.a : Calcul de la distance totale parcourue -->
+            <div class="border-2 border-gray-900 rounded-lg p-3 bg-white space-y-2.5 text-xs sm:text-sm">
+              <p class="font-bold">
+                <span class="bg-gray-900 text-white px-2 py-0.5 rounded text-xs mr-1">3.a</span>
+                Au départ, <code class="bg-orange-100 px-1 rounded font-bold">longueur = 20</code>. À chaque répétition, on ajoute <strong>15</strong> à <code class="bg-orange-100 px-1 rounded font-bold">longueur</code>. Complète les longueurs et la distance totale parcourue :
+              </p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+                <div class="bg-gray-100 p-2 rounded border border-gray-300">
+                  <span class="block text-xs font-bold text-gray-600">Segment 1</span>
+                  <span class="font-extrabold text-base">20 pas</span>
+                </div>
+                <div class="bg-gray-100 p-2 rounded border border-gray-300">
+                  <span class="block text-xs font-bold text-gray-600">Segment 2</span>
+                  <span class="font-extrabold text-base">35 pas</span>
+                </div>
+                <div class="bg-yellow-50 p-2 rounded border border-gray-400">
+                  <span class="block text-xs font-bold text-gray-700">Segment 3</span>
+                  <input type="number" data-answer="50" data-xp="5" data-exp="Segment 3 : 35 + 15 = 50 pas." class="ninja-input w-16 text-xs mt-0.5" placeholder="?">
+                </div>
+                <div class="bg-yellow-50 p-2 rounded border border-gray-400">
+                  <span class="block text-xs font-bold text-gray-700">Segment 4</span>
+                  <input type="number" data-answer="65" data-xp="5" data-exp="Segment 4 : 50 + 15 = 65 pas." class="ninja-input w-16 text-xs mt-0.5" placeholder="?">
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-yellow-50 p-2 rounded border border-gray-400">
+                  <span class="block text-xs font-bold text-gray-700">Segment 5</span>
+                  <input type="number" data-answer="80" data-xp="5" data-exp="Segment 5 : 65 + 15 = 80 pas." class="ninja-input w-16 text-xs mt-0.5" placeholder="?">
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-gray-200 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span><strong>Distance totale</strong> parcourue après les <strong>4 premiers segments</strong> :</span>
+                  <span><input type="number" data-answer="170" data-xp="7" data-exp="Périmètre cumulé (4 étapes) : 20 + 35 + 50 + 65 = 170 pas." class="ninja-input w-20 text-xs" placeholder="?"> pas</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span><strong>Distance totale</strong> parcourue après les <strong>5 segments</strong> :</span>
+                  <span><input type="number" data-answer="250" data-xp="8" data-exp="Périmètre cumulé (5 étapes) : 170 + 80 = 250 pas." class="ninja-input w-20 text-xs" placeholder="?"> pas</span>
+                </div>
+              </div>
+              <div id="exp-dojo3" class="explanation-box hidden"></div>
+            </div>
+          </div>
+
+          <!-- Script Scratch Spirale Carrée -->
+          <div class="lg:col-span-5 bg-gray-50 border-2 border-dashed border-gray-900 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-sm text-gray-900">🌀 Script du Tourbillon :</h4>
+              <!-- Mini SVG Spirale -->
+              <svg width="42" height="42" viewBox="0 0 50 50">
+                <polyline points="25,25 30,25 30,20 20,20 20,32 36,32 36,14 14,14 14,38 42,38" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <div class="scratch-stack">
+              <div class="sb-block sb-events sb-hat">
+                Quand <span class="text-emerald-600 text-base">⚑</span> est cliqué
+              </div>
+              <div class="sb-block sb-pen">effacer tout</div>
+              <div class="sb-block sb-motion">aller à x: <span class="sb-input">0</span> y: <span class="sb-input">0</span></div>
+              <div class="sb-block sb-variables">
+                mettre <span class="sb-dropdown">longueur ▾</span> à <span class="sb-input">20</span>
+              </div>
+              <div class="sb-block sb-pen">stylo en position d'écriture</div>
+              <div class="sb-c-wrapper">
+                <div class="sb-block sb-control sb-c-top">
+                  répéter <span class="sb-input">15</span> fois
+                </div>
+                <div class="sb-c-body">
+                  <div class="sb-block sb-motion">
+                    avancer de <span class="sb-reporter sb-variables text-white">longueur</span> pas
+                  </div>
+                  <div class="sb-block sb-motion">
+                    tourner ↻ de <span class="sb-input">90</span> degrés
+                  </div>
+                  <div class="sb-block sb-variables">
+                    ajouter <span class="sb-input">15</span> à <span class="sb-dropdown">longueur ▾</span>
+                  </div>
+                </div>
+                <div class="sb-c-bottom"></div>
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs font-bold text-gray-800 cursor-pointer pt-1">
+              <input type="checkbox" class="ninja-checkbox task-check">
+              <span>J'ai créé la variable <strong>longueur</strong> et tracé la spirale !</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 4 : LE COMBAT CONTRE LE BOSS (VARIABLES, PRIORITÉS & ALÉATOIRE)
+         ====================================================================== -->
+    <article id="dojo-4" class="manga-panel page-break-before">
+      <div class="manga-panel-header">
+        <div class="flex items-center gap-2">
+          <span class="bg-red-600 text-white text-sm font-sans font-extrabold px-2.5 py-0.5 rounded border-2 border-white">DOJO 4</span>
+          <span>LE COMBAT CONTRE KURAMA-BOT (PRIORITÉS & ALÉATOIRE)</span>
+        </div>
+        <span class="text-yellow-400 text-lg">★ 45 XP</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          
+          <!-- Explications & Calculs de dégâts critiques -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between bg-gray-900 text-white p-3 rounded-lg">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-yellow-400 font-bold">Boss de Niveau S • 150 PV</span>
+                <h4 class="font-manga-title text-2xl tracking-wide">KURAMA-BOT, LE RENARD DE MÉTAL</h4>
+              </div>
+              <span class="onomatopoeia text-2xl transform -rotate-3">CRITICAL!!</span>
+            </div>
+
+            <div class="bg-red-50 border-2 border-red-800 rounded-lg p-3 text-xs sm:text-sm space-y-1">
+              <p class="font-extrabold text-red-950">⚔️ Règle d'Or des Priorités Opératoires :</p>
+              <p class="text-gray-800">
+                Dans un calcul sans parenthèses, <strong>la multiplication (×) est toujours prioritaire</strong> sur l'addition (+) et la soustraction (-).
+                <br>Exemple : <code class="bg-white px-1.5 py-0.5 rounded border border-red-300 font-bold">50 + 3 × 12 = 50 + 36 = 86</code> (et non <del>53 × 12</del> !).
+              </p>
+            </div>
+
+            <!-- Exercices 4.a : Calculs de dégâts -->
+            <div class="border-2 border-gray-900 rounded-lg p-3 bg-white space-y-2.5 text-xs sm:text-sm">
+              <p class="font-bold">
+                <span class="bg-gray-900 text-white px-2 py-0.5 rounded text-xs mr-1">4.a</span>
+                Calcule les dégâts infligés au Boss pour chaque attaque (attention aux priorités !) :
+              </p>
+
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 p-2 rounded border border-gray-300">
+                  <span><strong>Attaque 1 (Coup critique) :</strong> <code class="bg-yellow-100 px-1.5 py-0.5 rounded font-bold">50 + 3 × 12</code> =</span>
+                  <input type="number" data-answer="86" data-xp="7" data-exp="On commence par 3 × 12 = 36, puis 50 + 36 = 86." class="ninja-input w-20 text-xs" placeholder="?">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 p-2 rounded border border-gray-300">
+                  <span><strong>Attaque 2 (Double Lame) :</strong> <code class="bg-yellow-100 px-1.5 py-0.5 rounded font-bold">8 × 7 - 4 × 5</code> =</span>
+                  <input type="number" data-answer="36" data-xp="8" data-exp="On calcule les deux produits : 8 × 7 = 56 et 4 × 5 = 20, puis 56 - 20 = 36." class="ninja-input w-20 text-xs" placeholder="?">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 p-2 rounded border border-gray-300">
+                  <span><strong>Attaque 3 (Bouclier Parenthèses) :</strong> <code class="bg-yellow-100 px-1.5 py-0.5 rounded font-bold">(14 + 6) × 4 - 15</code> =</span>
+                  <input type="number" data-answer="65" data-xp="8" data-exp="Les parenthèses d'abord : 14 + 6 = 20, puis 20 × 4 = 80, puis 80 - 15 = 65." class="ninja-input w-20 text-xs" placeholder="?">
+                </div>
+              </div>
+
+              <!-- Question 4.b : Analyse du script aléatoire -->
+              <div class="pt-2 border-t border-gray-200 space-y-2">
+                <p class="font-bold">
+                  <span class="bg-gray-900 text-white px-2 py-0.5 rounded text-xs mr-1">4.b</span>
+                  Dans le script ci-contre, la variable <span class="sb-reporter sb-variables text-white font-bold">Degats</span> choisit un <code class="bg-emerald-100 px-1 rounded font-bold">nombre aléatoire entre 15 et 30</code>.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span>Quelle est la valeur <strong>minimale</strong> possible pour <code class="font-bold">Degats</code> ?</span>
+                  <input type="number" data-answer="15" data-xp="5" data-exp="Le bloc 'nombre aléatoire entre 15 et 30' peut tirer au minimum 15." class="ninja-input w-20 text-xs" placeholder="?">
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span>Si le Boss a <strong>150 PV</strong> et que tu réussis <strong>3 attaques à 30 dégâts</strong>, combien lui reste-t-il de PV ?</span>
+                  <span><input type="number" data-answer="60" data-xp="7" data-exp="3 × 30 = 90 dégâts infligés. Il reste 150 - 90 = 60 PV au Boss." class="ninja-input w-20 text-xs" placeholder="?"> PV</span>
+                </div>
+              </div>
+              <div id="exp-dojo4" class="explanation-box hidden"></div>
+            </div>
+          </div>
+
+          <!-- Script Scratch complet avec Si... Alors... Sinon et Aléatoire -->
+          <div class="lg:col-span-5 bg-gray-50 border-2 border-dashed border-gray-900 rounded-lg p-3 space-y-2.5">
+            <h4 class="font-extrabold text-sm text-gray-900">⚔️ Script du Combat (Variables & Aléatoire) :</h4>
+            <p class="text-xs text-gray-700">
+              Crée 3 variables : <strong>PV_Boss</strong>, <strong>Combo</strong> et <strong>Degats</strong>.
+            </p>
+            
+            <div class="scratch-stack w-full overflow-x-auto pb-1">
+              <div class="sb-block sb-events sb-hat">
+                Quand <span class="text-emerald-600 text-base">⚑</span> est cliqué
+              </div>
+              <div class="sb-block sb-variables">
+                mettre <span class="sb-dropdown">PV_Boss ▾</span> à <span class="sb-input">150</span>
+              </div>
+              <div class="sb-block sb-variables">
+                mettre <span class="sb-dropdown">Combo ▾</span> à <span class="sb-input">0</span>
+              </div>
+              <div class="sb-block sb-sensing">
+                demander <span class="sb-input">Combien font 50 + 3 x 12 ?</span> et attendre
+              </div>
+              <div class="sb-c-wrapper">
+                <div class="sb-block sb-control sb-c-top">
+                  si <span class="sb-boolean sb-operators"><span class="sb-reporter sb-sensing">réponse</span> = <span class="sb-input">86</span></span> alors
+                </div>
+                <div class="sb-c-body">
+                  <div class="sb-block sb-variables">
+                    mettre <span class="sb-dropdown">Degats ▾</span> à <span class="sb-reporter sb-operators">nombre aléatoire entre <span class="sb-input">15</span> et <span class="sb-input">30</span></span>
+                  </div>
+                  <div class="sb-block sb-variables">
+                    ajouter <span class="sb-reporter sb-operators"><span class="sb-input">-1</span> * <span class="sb-reporter sb-variables">Degats</span></span> à <span class="sb-dropdown">PV_Boss ▾</span>
+                  </div>
+                  <div class="sb-block sb-variables">
+                    ajouter <span class="sb-input">1</span> à <span class="sb-dropdown">Combo ▾</span>
+                  </div>
+                </div>
+                <div class="sb-block sb-control sb-c-mid">
+                  sinon
+                </div>
+                <div class="sb-c-body">
+                  <div class="sb-block sb-variables">
+                    mettre <span class="sb-dropdown">Combo ▾</span> à <span class="sb-input">0</span>
+                  </div>
+                </div>
+                <div class="sb-c-bottom"></div>
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs font-bold text-gray-800 cursor-pointer pt-1">
+              <input type="checkbox" class="ninja-checkbox task-check">
+              <span>J'ai codé le combat avec <strong>si ... alors ... sinon</strong> et les 3 variables !</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 5 : LE LABYRINTHE DES CONDITIONS (LOGIQUE & DÉBOGAGE)
+         ====================================================================== -->
+    <article id="dojo-5" class="manga-panel">
+      <div class="manga-panel-header">
+        <div class="flex items-center gap-2">
+          <span class="bg-amber-500 text-gray-950 text-sm font-sans font-extrabold px-2.5 py-0.5 rounded border-2 border-white">DOJO 5</span>
+          <span>LE LABYRINTHE DES CONDITIONS (CAPTEURS & DÉBOGAGE)</span>
+        </div>
+        <span class="text-yellow-400 text-lg">★ 40 XP</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="bg-amber-50 border-2 border-amber-700 rounded-lg p-3 text-xs sm:text-sm">
+          <h3 class="font-extrabold text-amber-950 uppercase flex items-center gap-1.5">
+            <span>🔍</span> Mission Sabotage : Démasque les 3 Bugs du Script !
+          </h3>
+          <p class="mt-1 text-gray-800">
+            Un ninja espion a saboté le script du Labyrinthe ! Le lutin doit partir de <strong>(-200 ; 0)</strong>, répéter jusqu'à toucher le portail vert, avancer vers la droite, rebondir s'il touche un mur rouge (en reculant), et tourner vers le haut s'il touche la flèche bleue. <strong>Analyse le script buggé ci-dessous et corrige les 3 erreurs !</strong>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Script volontairement buggé -->
+          <div class="lg:col-span-5 bg-red-50/70 border-2 border-red-600 rounded-lg p-3 space-y-2 relative">
+            <span class="onomatopoeia-red text-lg absolute -top-3 right-3 transform rotate-3">BUG!!</span>
+            <h4 class="font-extrabold text-xs uppercase text-red-900">⚠️ Script Saboté (contient 3 erreurs) :</h4>
+            
+            <div class="scratch-stack w-full overflow-x-auto pb-1">
+              <div class="sb-block sb-events sb-hat">
+                Quand <span class="text-emerald-600 text-base">⚑</span> est cliqué
+              </div>
+              <div class="sb-block sb-motion">
+                aller à x: <span class="sb-input">200</span> y: <span class="sb-input">0</span> <span class="bg-red-600 text-white text-[10px] px-1 rounded">Erreur 1</span>
+              </div>
+              <div class="sb-c-wrapper">
+                <div class="sb-block sb-control sb-c-top">
+                  répéter indéfiniment <span class="bg-red-600 text-white text-[10px] px-1 rounded">Erreur 2</span>
+                </div>
+                <div class="sb-c-body">
+                  <div class="sb-block sb-motion">
+                    avancer de <span class="sb-input">5</span> pas
+                  </div>
+                  <div class="sb-c-wrapper">
+                    <div class="sb-block sb-control sb-c-top">
+                      si <span class="sb-boolean sb-sensing">couleur <span class="sb-color-swatch bg-red-600"></span> touchée ?</span> alors
+                    </div>
+                    <div class="sb-c-body">
+                      <div class="sb-block sb-motion">
+                        avancer de <span class="sb-input">10</span> pas <span class="bg-red-600 text-white text-[10px] px-1 rounded">Erreur 3</span>
+                      </div>
+                    </div>
+                    <div class="sb-c-bottom"></div>
+                  </div>
+                </div>
+                <div class="sb-c-bottom"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Questions de débogage -->
+          <div class="lg:col-span-7 border-2 border-gray-900 rounded-lg p-3 bg-white space-y-3 text-xs sm:text-sm">
+            <div>
+              <p class="font-bold text-gray-900">
+                <span class="bg-red-600 text-white px-2 py-0.5 rounded text-xs mr-1">Bug 1</span>
+                Le lutin doit démarrer à gauche de l'écran en <strong>(-200 ; 0)</strong>, mais le script l'envoie à droite. Quelle valeur faut-il mettre pour <strong>x</strong> ?
+              </p>
+              <div class="mt-1.5 flex items-center gap-2">
+                <span>Aller à x :</span>
+                <input type="number" data-answer="-200" data-xp="10" data-exp="Bug 1 corrigé : la gauche de l'écran correspond à une abscisse négative : x = -200." class="ninja-input w-24 text-xs" placeholder="?">
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-2">
+              <p class="font-bold text-gray-900">
+                <span class="bg-red-600 text-white px-2 py-0.5 rounded text-xs mr-1">Bug 2</span>
+                La boucle <code class="bg-orange-100 px-1 rounded font-bold">répéter indéfiniment</code> ne s'arrête jamais ! Par quel bloc de contrôle faut-il la remplacer pour que le jeu s'arrête dès que le portail vert est atteint ?
+              </p>
+              <div class="mt-1.5">
+                <select data-select-answer="jusqua" data-xp="15" data-exp="Bug 2 corrigé : le bloc 'répéter jusqu'à ce que <couleur vert touchée ?>' arrête la boucle dès que le but est atteint." class="ninja-input w-full sm:w-auto text-left text-xs px-3 py-1.5 cursor-pointer">
+                  <option value="">-- Choisis le bon bloc Scratch --</option>
+                  <option value="10fois">répéter 10 fois</option>
+                  <option value="jusqua">répéter jusqu'à ce que &lt;couleur [vert] touchée ?&gt;</option>
+                  <option value="attendre">attendre 1 seconde</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-2">
+              <p class="font-bold text-gray-900">
+                <span class="bg-red-600 text-white px-2 py-0.5 rounded text-xs mr-1">Bug 3</span>
+                Quand le lutin touche un mur rouge, <code class="bg-blue-100 px-1 rounded font-bold">avancer de 10 pas</code> le fait traverser le mur ! Quel nombre doit-on écrire pour le faire <strong>reculer de 10 pas</strong> ?
+              </p>
+              <div class="mt-1.5 flex items-center gap-2">
+                <span>Avancer de :</span>
+                <input type="number" data-answer="-10" data-xp="15" data-exp="Bug 3 corrigé : pour reculer sur Scratch, on utilise un nombre négatif : avancer de -10 pas." class="ninja-input w-20 text-xs" placeholder="?">
+                <span>pas</span>
+              </div>
+            </div>
+
+            <div id="exp-dojo5" class="explanation-box hidden"></div>
+
+            <label class="flex items-center gap-2 text-xs font-bold text-emerald-800 bg-emerald-50 p-2 rounded border border-emerald-300 cursor-pointer">
+              <input type="checkbox" class="ninja-checkbox task-check">
+              <span>J'ai réparé le script sur Scratch et traversé le labyrinthe sans traverser les murs !</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 6 : ÉPREUVE FINALE DES HOKAGE (PROJET DE SYNTHÈSE & AUTO-ÉVALUATION)
+         ====================================================================== -->
+    <article id="dojo-6" class="manga-panel page-break-before">
+      <div class="manga-panel-header">
+        <div class="flex items-center gap-2">
+          <span class="bg-yellow-400 text-gray-950 text-sm font-sans font-extrabold px-2.5 py-0.5 rounded border-2 border-white">DOJO 6</span>
+          <span>ÉPREUVE FINALE DES HOKAGE : « ATTRAPE LES ROULEAUX SACRÉS »</span>
+        </div>
+        <span class="text-yellow-400 text-lg">★ PROJET FINAL</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="bg-yellow-50 border-2 border-gray-900 rounded-lg p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-gray-900">
+            <h3 class="font-extrabold text-base uppercase">🎮 Cahier des charges du Mini-Jeu de Synthèse</h3>
+            <p class="mt-0.5">
+              Assemble toutes tes compétences mathématiques et informatiques pour créer ton propre jeu d'arcade Ninja sur Scratch ! Suis les 4 étapes ci-dessous et coche chaque mission accomplie.
+            </p>
+          </div>
+          <span class="onomatopoeia text-2xl shrink-0">FINAL!!</span>
+        </div>
+
+        <!-- 4 Étapes du cahier des charges guidé -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Étape 1 : Contrôle du Ninja -->
+          <div class="border-2 border-gray-900 rounded-lg p-3 bg-white space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="bg-blue-600 text-white text-xs font-extrabold px-2 py-0.5 rounded">ÉTAPE 1 • LUTIN NINJA</span>
+              <input type="checkbox" class="ninja-checkbox task-check">
+            </div>
+            <h4 class="font-extrabold text-sm">Déplacement au clavier (Axes x et y)</h4>
+            <p class="text-xs text-gray-700">
+              Programme les 4 flèches directionnelles :
+              <br>• Flèche droite : <code class="bg-blue-50 px-1 rounded">ajouter 10 à x</code>
+              <br>• Flèche gauche : <code class="bg-blue-50 px-1 rounded">ajouter -10 à x</code>
+              <br>• Flèche haut : <code class="bg-blue-50 px-1 rounded">ajouter 10 à y</code>
+              <br>• Flèche bas : <code class="bg-blue-50 px-1 rounded">ajouter -10 à y</code>
+            </p>
+          </div>
+
+          <!-- Étape 2 : Apparition aléatoire du Rouleau -->
+          <div class="border-2 border-gray-900 rounded-lg p-3 bg-white space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="bg-emerald-600 text-white text-xs font-extrabold px-2 py-0.5 rounded">ÉTAPE 2 • LUTIN ROULEAU</span>
+              <input type="checkbox" class="ninja-checkbox task-check">
+            </div>
+            <h4 class="font-extrabold text-sm">Téléportation aléatoire & Score</h4>
+            <p class="text-xs text-gray-700">
+              Quand le Rouleau touche le Ninja (<code class="bg-cyan-50 px-1 rounded">touche le Ninja ?</code>) :
+              <br>• Ajouter <strong>1</strong> à la variable <code class="bg-orange-50 px-1 rounded">Score</code>.
+              <br>• Aller à <code class="bg-blue-50 px-1 rounded">x: nombre aléatoire entre -200 et 200</code> et <code class="bg-blue-50 px-1 rounded">y: nombre aléatoire entre -150 et 150</code>.
+            </p>
+          </div>
+
+          <!-- Étape 3 : Chronomètre décroissant -->
+          <div class="border-2 border-gray-900 rounded-lg p-3 bg-white space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="bg-purple-600 text-white text-xs font-extrabold px-2 py-0.5 rounded">ÉTAPE 3 • CHRONOMÈTRE</span>
+              <input type="checkbox" class="ninja-checkbox task-check">
+            </div>
+            <h4 class="font-extrabold text-sm">Compte à rebours de 30 secondes</h4>
+            <p class="text-xs text-gray-700">
+              Crée une variable <code class="bg-orange-50 px-1 rounded">Temps</code> :
+              <br>• Au départ, mettre <code class="bg-orange-50 px-1 rounded">Temps</code> à <strong>30</strong>.
+              <br>• Répéter <strong>30 fois</strong> : <code class="bg-amber-50 px-1 rounded">attendre 1 seconde</code> puis <code class="bg-orange-50 px-1 rounded">ajouter -1 à Temps</code>.
+            </p>
+          </div>
+
+          <!-- Étape 4 : Condition de Victoire & Bonus -->
+          <div class="border-2 border-gray-900 rounded-lg p-3 bg-white space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="bg-red-600 text-white text-xs font-extrabold px-2 py-0.5 rounded">ÉTAPE 4 • FIN DE PARTIE & BONUS</span>
+              <input type="checkbox" class="ninja-checkbox task-check">
+            </div>
+            <h4 class="font-extrabold text-sm">Condition de victoire & Piège Shuriken</h4>
+            <p class="text-xs text-gray-700">
+              • Quand <code class="bg-orange-50 px-1 rounded">Temps = 0</code> : si <code class="bg-emerald-50 px-1 rounded">Score &gt; 15</code> dire <em>"VICTOIRE HOKAGE !"</em> sinon dire <em>"Entraîne-toi encore !"</em>, puis <code class="bg-amber-50 px-1 rounded">stop tout</code>.
+              <br>• <strong>Bonus</strong> : Ajoute un Shuriken ennemi qui retire 2 points s'il touche le Ninja !
+            </p>
+          </div>
+        </div>
+
+        <!-- Grille d'auto-évaluation des compétences Mathématiques & Numériques -->
+        <div class="border-2 border-gray-900 rounded-lg overflow-hidden bg-white">
+          <div class="bg-gray-900 text-white px-3 py-1.5 text-xs sm:text-sm font-extrabold">
+            📋 Grille d'Auto-Évaluation des Compétences (Coche ton niveau de maîtrise)
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-gray-100 border-b-2 border-gray-900 font-extrabold">
+                  <th class="p-2 border-r border-gray-300">Compétence travaillée (Maths & Scratch 6ème)</th>
+                  <th class="p-2 border-r border-gray-300 text-center w-24">Débutant</th>
+                  <th class="p-2 border-r border-gray-300 text-center w-24">Apprenti</th>
+                  <th class="p-2 text-center w-24">Maître Ninja</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-300">
+                <tr>
+                  <td class="p-2 border-r border-gray-300 font-semibold">Se repérer dans le plan avec des nombres relatifs (coordonnées x et y)</td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp1" class="accent-red-600"></td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp1" class="accent-amber-500"></td>
+                  <td class="p-2 text-center"><input type="radio" name="comp1" class="accent-emerald-600"></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border-r border-gray-300 font-semibold">Calculer des angles de rotation et tracer des polygones réguliers</td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp2" class="accent-red-600"></td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp2" class="accent-amber-500"></td>
+                  <td class="p-2 text-center"><input type="radio" name="comp2" class="accent-emerald-600"></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border-r border-gray-300 font-semibold">Respecter les priorités opératoires et calculer des périmètres cumulés</td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp3" class="accent-red-600"></td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp3" class="accent-amber-500"></td>
+                  <td class="p-2 text-center"><input type="radio" name="comp3" class="accent-emerald-600"></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border-r border-gray-300 font-semibold">Utiliser des variables, des boucles et des instructions conditionnelles (Si... Alors...)</td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp4" class="accent-red-600"></td>
+                  <td class="p-2 border-r border-gray-300 text-center"><input type="radio" name="comp4" class="accent-amber-500"></td>
+                  <td class="p-2 text-center"><input type="radio" name="comp4" class="accent-emerald-600"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         BILAN DE FIN DE MISSION (DIPLÔME & SCORE IMPRIMABLE)
+         ====================================================================== -->
+    <footer class="manga-panel p-4 bg-white flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="onomatopoeia text-3xl">LEVEL UP!</span>
+        <div class="text-xs sm:text-sm">
+          <p class="font-extrabold text-gray-900">Bilan Officiel de l'Académie des Ninjas du Code :</p>
+          <p class="text-gray-700">
+            0–65 XP : <strong>Aspirant</strong> • 70–125 XP : <strong>Genin</strong> • 130–175 XP : <strong>Chūnin</strong> • 180–200 XP : <strong>Hokage du Code !</strong>
+          </p>
+        </div>
+      </div>
+      <div class="border-2 border-gray-900 rounded px-4 py-2 bg-yellow-50 text-center min-w-[175px]">
+        <span class="block text-xs font-bold uppercase text-gray-600">Score Total</span>
+        <span class="font-manga-title text-2xl text-gray-900" id="print-score-box">____ / 200 XP</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================
+       LOGIQUE JAVASCRIPT INTERACTIVE (VÉRIFICATION, EXPLICATIONS, XP, RANGS)
+       ======================================================================== -->
+  <script>
+    /**
+     * Vérifie toutes les réponses numériques et sélecteurs saisis par l'élève,
+     * affiche les explications détaillées par Dojo, calcule les XP et attribue le rang Ninja.
+     */
+    function checkAllAnswers() {
+      const numInputs = document.querySelectorAll('.ninja-input[data-answer]');
+      const selectInputs = document.querySelectorAll('select[data-select-answer]');
+      let totalXP = 0;
+      let maxXP = 0;
+      let correctCount = 0;
+      let totalQuestions = numInputs.length + selectInputs.length;
+
+      // 1. Vérification des champs numériques
+      numInputs.forEach(input => {
+        const expected = parseFloat(input.getAttribute('data-answer'));
+        const xpValue = parseInt(input.getAttribute('data-xp'), 10) || 0;
+        maxXP += xpValue;
+
+        const userVal = input.value.trim();
+        input.classList.remove('correct', 'incorrect');
+
+        if (userVal !== '' && parseFloat(userVal) === expected) {
+          input.classList.add('correct');
+          totalXP += xpValue;
+          correctCount++;
+        } else if (userVal !== '') {
+          input.classList.add('incorrect');
+        }
+      });
+
+      // 2. Vérification des menus déroulants (Dojo 5)
+      selectInputs.forEach(sel => {
+        const expected = sel.getAttribute('data-select-answer');
+        const xpValue = parseInt(sel.getAttribute('data-xp'), 10) || 0;
+        maxXP += xpValue;
+
+        sel.classList.remove('correct', 'incorrect');
+        if (sel.value === expected) {
+          sel.classList.add('correct');
+          totalXP += xpValue;
+          correctCount++;
+        } else if (sel.value !== '') {
+          sel.classList.add('incorrect');
+        }
+      });
+
+      // 3. Génération des explications pédagogiques détaillées par bloc
+      updateDojoExplanations();
+
+      // 4. Mise à jour de la barre XP et du rang
+      document.getElementById('xp-display').textContent = totalXP;
+      document.getElementById('xp-max').textContent = maxXP;
+      const percentage = Math.round((totalXP / maxXP) * 100);
+      document.getElementById('xp-bar').style.width = percentage + '%';
+      document.getElementById('print-score-box').textContent = `${totalXP} / ${maxXP} XP`;
+
+      // Attribution du rang Ninja Shonen sur 200 XP
+      let rank = 'ASPIRANT';
+      let emoji = '🥷';
+      let message = `Tu as trouvé ${correctCount} bonne(s) réponse(s) sur ${totalQuestions}. Lis les indices bleus et rouges dans chaque Dojo pour corriger tes erreurs !`;
+
+      if (totalXP >= 180) {
+        rank = 'HOKAGE 🔥';
+        emoji = '👑';
+        message = `LÉGENDAIRE ! Avec ${totalXP} / ${maxXP} XP (${correctCount}/${totalQuestions} bonnes réponses), tu accèdes au rang suprême de HOKAGE DU CODE !`;
+      } else if (totalXP >= 130) {
+        rank = 'CHŪNIN ⚡';
+        emoji = '⚡';
+        message = `Excellent travail ! Avec ${totalXP} / ${maxXP} XP, tu décroches le grade de Chūnin ! Vérifie les explications en rouge pour viser le titre de Hokage.`;
+      } else if (totalXP >= 70) {
+        rank = 'GENIN 🌀';
+        emoji = '🌀';
+        message = `Bien joué ! Tu deviens Genin avec ${totalXP} / ${maxXP} XP. Consulte les explications détaillées sous tes réponses pour progresser !`;
+      }
+
+      document.getElementById('ninja-rank').textContent = rank;
+
+      // Affichage de la bannière de résultat (sans utiliser alert())
+      const banner = document.getElementById('feedback-banner');
+      document.getElementById('feedback-emoji').textContent = emoji;
+      document.getElementById('feedback-title').textContent = `RANG OBTENU : ${rank} (${totalXP} / ${maxXP} XP)`;
+      document.getElementById('feedback-text').textContent = message;
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * Affiche les explications pédagogiques personnalisées sous chaque exercice
+     * dès que l'élève a tenté au moins une réponse dans la section.
+     */
+    function updateDojoExplanations() {
+      const sections = [
+        { containerSelector: '#dojo-1 .border-2.bg-white', boxId: 'exp-dojo1a' },
+        { containerSelector: '#dojo-1 .bg-yellow-50\\/60', boxId: 'exp-dojo1b' },
+        { containerSelector: '#dojo-2 table', boxId: 'exp-dojo2' },
+        { containerSelector: '#dojo-3 .border-2.bg-white', boxId: 'exp-dojo3' },
+        { containerSelector: '#dojo-4 .border-2.bg-white', boxId: 'exp-dojo4' },
+        { containerSelector: '#dojo-5 .lg\\:col-span-7', boxId: 'exp-dojo5' }
+      ];
+
+      sections.forEach(sec => {
+        const container = document.querySelector(sec.containerSelector);
+        const box = document.getElementById(sec.boxId);
+        if (!container || !box) return;
+
+        const fields = container.querySelectorAll('[data-exp]');
+        let hasAttempt = false;
+        let hasError = false;
+        let notes = [];
+
+        fields.forEach(field => {
+          const val = field.value.trim();
+          if (val !== '') {
+            hasAttempt = true;
+            const isCorrect = field.classList.contains('correct');
+            if (!isCorrect) {
+              hasError = true;
+              notes.push(`❌ ${field.getAttribute('data-exp')}`);
+            } else {
+              notes.push(`✅ ${field.getAttribute('data-exp')}`);
+            }
+          }
+        });
+
+        if (hasAttempt) {
+          box.classList.remove('hidden', 'is-error', 'is-success');
+          box.classList.add(hasError ? 'is-error' : 'is-success');
+          box.innerHTML = `<strong>Correction détaillée du Sensei :</strong><br>${notes.join('<br>')}`;
+        } else {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    /**
+     * Réinitialise tous les champs, explications et compteurs XP
+     */
+    function resetForm() {
+      const inputs = document.querySelectorAll('.ninja-input');
+      inputs.forEach(input => {
+        if (input.tagName === 'SELECT') {
+          input.selectedIndex = 0;
+        } else {
+          input.value = '';
+        }
+        input.classList.remove('correct', 'incorrect');
+      });
+
+      const checkboxes = document.querySelectorAll('.task-check');
+      checkboxes.forEach(cb => cb.checked = false);
+
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(r => r.checked = false);
+
+      const expBoxes = document.querySelectorAll('.explanation-box');
+      expBoxes.forEach(box => box.classList.add('hidden'));
+
+      document.getElementById('xp-display').textContent = '0';
+      document.getElementById('xp-bar').style.width = '0%';
+      document.getElementById('ninja-rank').textContent = 'ASPIRANT';
+      document.getElementById('print-score-box').textContent = '____ / 200 XP';
+      document.getElementById('feedback-banner').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
