@@ -1,1 +1,1751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP Tableur & Maths 6ème - L'Académie des Intendants Shinobi</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES & DESIGN SYSTEM MANGA SHONEN (100% AUTONOME HORS-LIGNE)
+       ========================================================================== */
+    :root {
+      --ink: #1a1a2e;
+      --paper: #fdfbf7;
+      --card-bg: #ffffff;
+      --vermilion: #e63946;
+      --ink-blue: #1d3557;
+      --gold: #f4a261;
+      --emerald: #2a9d8f;
+      --soft-yellow: #fef9c3;
+      --soft-blue: #edf2fb;
+      --soft-red: #fde8e8;
+      --soft-green: #e6f6f4;
+      --border-w: 3px;
+      --shadow-manga: 4px 4px 0 #1a1a2e;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      /* Motif trame manga discret (halftone) */
+      background-image: radial-gradient(rgba(26, 26, 46, 0.1) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      padding-bottom: 4rem;
+    }
+
+    .font-manga {
+      font-family: 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .font-speech {
+      font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background-color: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.08rem 0.35rem;
+      font-weight: 700;
+      color: var(--ink-blue);
+      font-size: 0.92em;
+    }
+
+    /* ==========================================================================
+       BARRE DE PROGRESSION FIXE EN HAUT DE PAGE
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--ink);
+      color: #ffffff;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(26, 26, 46, 0.28);
+    }
+
+    .top-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .student-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .bar-input {
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 145px;
+    }
+    .bar-input.small { width: 85px; }
+    .bar-input:focus { outline: none; border-color: var(--vermilion); }
+
+    .xp-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      background-color: var(--gold);
+      color: var(--ink);
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      font-size: 0.88rem;
+      transform: rotate(-1.5deg);
+      box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .xp-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .xp-track {
+      width: 135px;
+      height: 11px;
+      background-color: #334155;
+      border-radius: 999px;
+      border: 1.5px solid #94a3b8;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--vermilion));
+      transition: width 0.35s ease;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-print {
+      background-color: var(--gold);
+      color: var(--ink);
+      border-color: #ffffff;
+    }
+
+    .btn-reset {
+      background-color: #334155;
+      color: #ffffff;
+      border-color: #94a3b8;
+    }
+
+    .btn-verify {
+      background-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* ==========================================================================
+       CONTENEUR PRINCIPAL & PANNEAUX MANGA
+       ========================================================================== */
+    .container {
+      max-width: 1060px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .manga-panel {
+      background-color: var(--card-bg);
+      border: var(--border-w) solid var(--ink);
+      box-shadow: var(--shadow-manga);
+      border-radius: 10px;
+      overflow: hidden;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .panel-header {
+      background-color: var(--ink-blue);
+      color: #ffffff;
+      padding: 0.65rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: var(--border-w) solid var(--ink);
+    }
+
+    .panel-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .dojo-pill {
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      background-color: var(--vermilion);
+      color: #ffffff;
+    }
+
+    .panel-title {
+      font-size: 1.22rem;
+    }
+
+    .xp-pill {
+      background-color: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.12rem 0.55rem;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .panel-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* En-tête Héroïque */
+    .hero-top {
+      background-color: var(--soft-yellow);
+      background-image: radial-gradient(rgba(244, 162, 97, 0.45) 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+      padding: 1.25rem;
+      border-bottom: var(--border-w) solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background-color: var(--vermilion);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      border: 2px solid var(--ink);
+      margin-bottom: 0.4rem;
+      transform: rotate(-1deg);
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-weight: 700;
+      color: var(--ink-blue);
+      margin-top: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    /* Cartouche élève imprimable */
+    .print-student-box {
+      background-color: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      box-shadow: 3px 3px 0 var(--ink);
+      min-width: 240px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* Sensei Kurokawa */
+    .sensei-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background-color: #ffffff;
+    }
+
+    .sensei-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      flex-shrink: 0;
+      background-color: var(--soft-blue);
+      overflow: hidden;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background-color: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 9px 13px 9px 0;
+      border-style: solid;
+      border-color: transparent var(--ink) transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 6px 10px 6px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       MINI-COURS, TABLEAUX STYLE TABLEUR & SCHÉMAS
+       ========================================================================== */
+    .lesson-box {
+      background-color: var(--soft-blue);
+      border: 2.5px solid var(--ink-blue);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .lesson-title {
+      font-weight: 900;
+      color: var(--ink-blue);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    /* Tableur réaliste (Calc / Excel) */
+    .sheet-wrapper {
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      overflow-x: auto;
+      background-color: #ffffff;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .sheet-topbar {
+      background-color: #e2e8f0;
+      border-bottom: 2px solid var(--ink);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .sheet-fx {
+      background-color: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 4px;
+      padding: 0.08rem 0.45rem;
+      font-family: 'Consolas', monospace;
+      color: var(--ink);
+      font-size: 0.78rem;
+    }
+
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .sheet-table th, .sheet-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 0.38rem 0.55rem;
+      text-align: center;
+    }
+
+    .sheet-table thead th {
+      background-color: #cbd5e1;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .sheet-table tbody th {
+      background-color: #cbd5e1;
+      color: var(--ink);
+      font-weight: 900;
+      width: 34px;
+    }
+
+    .sheet-table td.left {
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .sheet-table td.header-cell {
+      background-color: #edf2fb;
+      font-weight: 900;
+      color: var(--ink-blue);
+    }
+
+    .sheet-table td.total-row {
+      background-color: var(--soft-yellow);
+      font-weight: 900;
+    }
+
+    .sheet-table td.mystery {
+      background-color: #fff7ed;
+      color: var(--vermilion);
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       QUESTIONS INTERACTIVES & CASES À COCHER TABLEUR
+       ========================================================================== */
+    .quiz-box {
+      border: 2.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.45rem;
+    }
+
+    .quiz-title {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .q-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.5rem 0.65rem;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .q-label {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .q-xp {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink-blue);
+      background-color: var(--soft-blue);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      margin-left: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .ans-input, .ans-select {
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.32rem 0.55rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background-color: #fefce8;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .ans-input {
+      width: 155px;
+      text-align: center;
+      font-family: 'Consolas', 'Segoe UI', monospace;
+    }
+
+    .ans-select {
+      cursor: pointer;
+      max-width: 100%;
+      width: 310px;
+    }
+
+    .ans-input:focus, .ans-select:focus {
+      outline: none;
+      background-color: #ffffff;
+      box-shadow: 2px 2px 0 var(--ink-blue);
+    }
+
+    .is-correct {
+      background-color: var(--soft-green) !important;
+      border-color: var(--emerald) !important;
+      color: #0f5132 !important;
+    }
+
+    .is-wrong {
+      background-color: var(--soft-red) !important;
+      border-color: var(--vermilion) !important;
+      color: #842029 !important;
+    }
+
+    .dojo-feedback {
+      display: none;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 2.5px solid var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .dojo-feedback.show { display: block; }
+    .dojo-feedback.success {
+      background-color: var(--soft-green);
+      border-color: var(--emerald);
+      color: #0f5132;
+    }
+    .dojo-feedback.partial {
+      background-color: var(--soft-yellow);
+      border-color: var(--gold);
+      color: #664d03;
+    }
+
+    /* Checklist Manipulation Tableur */
+    .manip-box {
+      background-color: #fdfbf7;
+      border: 2px dashed var(--ink);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .manip-title {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--vermilion);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--vermilion);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Projet final & Auto-évaluation */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .project-card {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background-color: var(--soft-yellow);
+    }
+
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .eval-table th, .eval-table td {
+      border: 2px solid var(--ink);
+      padding: 0.45rem 0.6rem;
+    }
+    .eval-table th {
+      background-color: var(--soft-blue);
+      font-weight: 900;
+      text-align: center;
+    }
+    .eval-table td.center { text-align: center; }
+
+    /* Onomatopée */
+    .ono {
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      color: var(--gold);
+      -webkit-text-stroke: 1.3px var(--ink);
+      text-shadow: 2px 2px 0 var(--ink);
+      font-size: 1.25rem;
+      transform: rotate(-3deg);
+      display: inline-block;
+      user-select: none;
+    }
+
+    /* Toast discret */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--ink);
+      color: #ffffff;
+      border: 3px solid var(--gold);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 200;
+    }
+    .toast.visible { opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .grid-2, .project-grid { grid-template-columns: 1fr; }
+      .sensei-box { flex-direction: column; text-align: center; }
+      .speech-bubble::after, .speech-bubble::before { display: none; }
+      .hero-title { font-size: 1.65rem; }
+      .ans-select { width: 100%; }
+    }
+
+    /* ==========================================================================
+       FEUILLE DE STYLE IMPRESSION A4 (@media print)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 11mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 9.5pt;
+        line-height: 1.32;
+        padding-bottom: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        margin: 0;
+        padding: 0;
+        gap: 12px;
+      }
+
+      .manga-panel {
+        box-shadow: none !important;
+        border: 2.5px solid #000000 !important;
+        border-radius: 6px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .panel-header {
+        background-color: #1d3557 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 5px 10px;
+      }
+
+      .hero-top, .lesson-box, .project-card, .manip-box, .q-row {
+        background-color: #ffffff !important;
+        background-image: none !important;
+      }
+
+      .sheet-wrapper, .speech-bubble, .print-student-box {
+        box-shadow: none !important;
+        border: 1.5px solid #000000 !important;
+      }
+
+      .ans-input, .ans-select {
+        background-color: #ffffff !important;
+        border: 1.5px solid #000000 !important;
+      }
+
+      .page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       BARRE DE PROGRESSION FIXE (MASQUÉE À L'IMPRESSION)
+       ======================================================================== -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="student-bar">
+        <label for="st-name">Élève :</label>
+        <input id="st-name" type="text" class="bar-input" placeholder="Nom & Prénom" oninput="syncStudentInfo()">
+        <label for="st-class">Classe :</label>
+        <input id="st-class" type="text" class="bar-input small" placeholder="6ème ..." oninput="syncStudentInfo()">
+      </div>
+
+      <div class="xp-cluster">
+        <div class="rank-badge font-manga" id="rank-display">APPRENTI MARCHAND</div>
+        <div class="xp-meter">
+          <div><span id="xp-current" style="color: var(--gold);">0</span> / 200 XP</div>
+          <div class="xp-track">
+            <div class="xp-fill" id="xp-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-reset" onclick="resetAll()">↺ Réinitialiser</button>
+        <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Imprimer la fiche (A4)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         EN-TÊTE MANGA & PRÉSENTATION DE SENSEI KUROKAWA
+         ====================================================================== -->
+    <section class="manga-panel">
+      <div class="hero-top">
+        <div>
+          <span class="hero-kicker">TP Mathématiques & Tableur (Calc / Excel) • Classe de 6ème</span>
+          <h1 class="hero-title font-manga">L'ACADÉMIE DES INTENDANTS SHINOBI</h1>
+          <p class="hero-sub">Mission Tableur 6ème — 6 Dojos pour dompter les cellules, les formules et les graphiques !</p>
+        </div>
+
+        <div class="print-student-box">
+          <div><strong>Apprenti :</strong> <span id="print-name">________________________</span></div>
+          <div><strong>Classe :</strong> <span id="print-class">____________</span></div>
+          <div><strong>Score :</strong> <span id="print-score-top">____ / 200 XP</span></div>
+        </div>
+      </div>
+
+      <div class="sensei-box">
+        <div class="sensei-avatar" aria-label="Sensei Kurokawa, Grand Intendant Shinobi">
+          <svg viewBox="0 0 100 100" width="82" height="82">
+            <circle cx="50" cy="50" r="48" fill="#edf2fb"/>
+            <!-- Cheveux manga en pics -->
+            <polygon points="15,44 10,20 28,28 42,10 55,24 72,10 78,28 92,22 85,45" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="2"/>
+            <!-- Visage -->
+            <path d="M26,42 Q26,80 50,85 Q74,80 74,42 Z" fill="#fed7aa" stroke="#1a1a2e" stroke-width="2.5"/>
+            <!-- Bandeau vermillon avec plaque tableur -->
+            <rect x="23" y="33" width="54" height="13" rx="3" fill="#e63946" stroke="#1a1a2e" stroke-width="2.5"/>
+            <rect x="37" y="35" width="26" height="9" rx="2" fill="#e2e8f0" stroke="#1a1a2e" stroke-width="1.5"/>
+            <line x1="45" y1="35" x2="45" y2="44" stroke="#1a1a2e" stroke-width="1.2"/>
+            <line x1="55" y1="35" x2="55" y2="44" stroke="#1a1a2e" stroke-width="1.2"/>
+            <line x1="37" y1="39.5" x2="63" y2="39.5" stroke="#1a1a2e" stroke-width="1.2"/>
+            <!-- Yeux déterminés -->
+            <path d="M32,54 L44,57 L33,60 Z" fill="#1a1a2e"/>
+            <path d="M68,54 L56,57 L67,60 Z" fill="#1a1a2e"/>
+            <!-- Sourire confiant -->
+            <path d="M41,70 Q50,76 59,70" fill="none" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Kimono bleu encre -->
+            <path d="M20,96 L34,82 L50,90 L66,82 L80,96 Z" fill="#1d3557" stroke="#1a1a2e" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <div class="speech-bubble font-speech">
+          <strong>Sensei Kurokawa :</strong> « Yosh ! Le village a besoin d'un Intendant capable de gérer l'armurerie, les notes de l'examen Chūnin et les commandes de ramen sans jamais faire d'erreur de calcul ! Résous les énigmes de chaque Dojo, clique sur <strong>Vérifier ce Dojo</strong> pour gagner tes <strong>200 XP</strong>, et reproduis chaque tableau sur LibreOffice Calc ou Excel ! »
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DOJO 1 — LE PLAN DES CELLULES (30 XP)
+         ====================================================================== -->
+    <article class="manga-panel" id="dojo-1">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-pill">DOJO 1</span>
+          <h2 class="panel-title font-manga">LE PLAN DES CELLULES</h2>
+        </div>
+        <span class="xp-pill">★ 30 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="lesson-box">
+          <div class="lesson-title">📜 Parchemin du Savoir : Repérage dans un tableur</div>
+          <p>
+            Une feuille de calcul est un grand quadrillage formé de <strong>colonnes</strong> (lettres <code>A</code>, <code>B</code>, <code>C</code>…) et de <strong>lignes</strong> (nombres <code>1</code>, <code>2</code>, <code>3</code>…).
+            Chaque case s'appelle une <strong>cellule</strong> et possède une <strong>adresse</strong> unique : d'abord la lettre de la colonne, puis le numéro de la ligne (ex : <code>B3</code>).
+            Un ensemble de cellules qui se suivent s'appelle une <strong>plage de cellules</strong> et se note avec deux-points <code>:</code> (ex : <code>B2:B5</code> signifie « de B2 jusqu'à B5 »).
+            <br><strong>Règle d'or :</strong> Pour que le tableur effectue un calcul, une formule commence <strong>TOUJOURS</strong> par le signe <code>=</code> !
+          </p>
+        </div>
+
+        <!-- Feuille de tableur réaliste : Inventaire de l'Armurerie Ninja -->
+        <div class="sheet-wrapper">
+          <div class="sheet-topbar">
+            <span>📊 Inventaire de l'Armurerie Ninja (Feuille 1)</span>
+            <span class="sheet-fx">fx | =</span>
+          </div>
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1</th>
+                <td class="header-cell">Objet</td>
+                <td class="header-cell">Quantité</td>
+                <td class="header-cell">Prix unitaire (€)</td>
+                <td class="header-cell">Total (€)</td>
+              </tr>
+              <tr>
+                <th>2</th>
+                <td class="left">Kunai</td>
+                <td>15</td>
+                <td>2</td>
+                <td class="mystery">?</td>
+              </tr>
+              <tr>
+                <th>3</th>
+                <td class="left">Shuriken</td>
+                <td>20</td>
+                <td>1,5</td>
+                <td class="mystery">?</td>
+              </tr>
+              <tr>
+                <th>4</th>
+                <td class="left">Parchemin</td>
+                <td>8</td>
+                <td>4</td>
+                <td class="mystery">?</td>
+              </tr>
+              <tr>
+                <th>5</th>
+                <td class="left">Fumigène</td>
+                <td>12</td>
+                <td>3</td>
+                <td class="mystery">?</td>
+              </tr>
+              <tr>
+                <th>6</th>
+                <td class="left total-row">TOTAL COMMANDE</td>
+                <td class="total-row"></td>
+                <td class="total-row"></td>
+                <td class="total-row mystery">?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Questions Dojo 1 (7+7+8+8 = 30 XP) -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 1 (30 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-1')">⚡ Vérifier ce Dojo</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q1.</strong> Quelle est l'adresse de la cellule contenant « Parchemin » ? <span class="q-xp">7 XP</span></span>
+            <input type="text" class="ans-input" data-answers="A4" data-xp="7" placeholder="ex: A1">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q2.</strong> Quel nombre est contenu dans la cellule <code>C3</code> ? <span class="q-xp">7 XP</span></span>
+            <input type="text" class="ans-input" data-answers="1,5|1.5" data-xp="7" placeholder="?">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q3.</strong> Comment note-t-on la plage de cellules contenant toutes les quantités, de <code>B2</code> jusqu'à <code>B5</code> ? <span class="q-xp">8 XP</span></span>
+            <input type="text" class="ans-input" data-answers="B2:B5" data-xp="8" placeholder="ex: A1:A5">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q4.</strong> Par quel symbole obligatoire doit toujours commencer une formule dans un tableur ? <span class="q-xp">8 XP</span></span>
+            <input type="text" class="ans-input" data-answers="=" data-xp="8" placeholder="?">
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-1"></div>
+        </div>
+
+        <!-- Manipulation Tableur Dojo 1 -->
+        <div class="manip-box">
+          <div class="manip-title">
+            <span>💻 Manipulation sur Tableur (LibreOffice Calc ou Excel)</span>
+            <span class="ono">START!</span>
+          </div>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Ouvrir LibreOffice Calc (ou Microsoft Excel) et créer un nouveau classeur.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Recopier le tableau « Inventaire de l'Armurerie Ninja » dans la plage <code>A1:D6</code> (sans écrire les « ? »).</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Mettre les titres de la ligne 1 et la cellule <code>A6</code> en <strong>gras</strong> et centrer les nombres.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 2 — LES FORMULES DE COMBAT & LA POIGNÉE DE RECOPIE (35 XP)
+         ====================================================================== -->
+    <article class="manga-panel page-break" id="dojo-2">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-pill" style="background-color: var(--emerald);">DOJO 2</span>
+          <h2 class="panel-title font-manga">LES FORMULES DE COMBAT & LA POIGNÉE DE RECOPIE</h2>
+        </div>
+        <span class="xp-pill">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="grid-2">
+          <div class="lesson-box">
+            <div class="lesson-title">⚔️ Les 4 Opérateurs & la Poignée de Recopie</div>
+            <p>Dans un tableur, on utilise les symboles du pavé numérique :</p>
+            <ul style="margin: 0.35rem 0 0.45rem 1.25rem;">
+              <li>Addition : <code>+</code> &nbsp;|&nbsp; Soustraction : <code>-</code></li>
+              <li>Multiplication : <code>*</code> (étoile, jamais la lettre x !)</li>
+              <li>Division : <code>/</code> (barre oblique)</li>
+            </ul>
+            <p>
+              <strong>Poignée de recopie :</strong> Pour éviter de retaper la même formule sur chaque ligne, on clique sur le <strong>petit carré noir</strong> en bas à droite de la cellule et on le glisse vers le bas : les numéros de lignes s'adaptent automatiquement !
+            </p>
+          </div>
+
+          <!-- Illustration SVG inline de la Poignée de Recopie -->
+          <div style="background: #ffffff; border: 3px solid var(--ink); border-radius: 8px; padding: 0.65rem; box-shadow: 4px 4px 0 var(--ink); text-align: center;">
+            <svg viewBox="0 0 300 135" width="100%" aria-label="Schéma de la poignée de recopie dans un tableur">
+              <!-- Grille cellules D1 à D4 -->
+              <rect x="20" y="10" width="110" height="26" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+              <text x="75" y="28" font-size="13" font-weight="900" fill="#1a1a2e" text-anchor="middle">D</text>
+              <!-- D2 sélectionnée -->
+              <rect x="20" y="36" width="110" height="30" fill="#edf2fb" stroke="#1d3557" stroke-width="3"/>
+              <text x="75" y="56" font-size="13" font-weight="800" font-family="monospace" fill="#1d3557" text-anchor="middle">=B2*C2</text>
+              <!-- D3 et D4 -->
+              <rect x="20" y="66" width="110" height="28" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="75" y="85" font-size="12" font-family="monospace" fill="#64748b" text-anchor="middle">=B3*C3</text>
+              <rect x="20" y="94" width="110" height="28" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="75" y="113" font-size="12" font-family="monospace" fill="#64748b" text-anchor="middle">=B4*C4</text>
+              <!-- Petit carré noir (Poignée de recopie) -->
+              <rect x="125" y="61" width="10" height="10" fill="#1a1a2e" stroke="#ffffff" stroke-width="1.5"/>
+              <!-- Flèche rouge vers le bas -->
+              <line x1="130" y1="74" x2="130" y2="112" stroke="#e63946" stroke-width="3" stroke-dasharray="4,3"/>
+              <polygon points="130,120 124,109 136,109" fill="#e63946"/>
+              <!-- Légende -->
+              <line x1="138" y1="66" x2="162" y2="54" stroke="#e63946" stroke-width="2"/>
+              <rect x="162" y="34" width="128" height="44" rx="6" fill="#fef9c3" stroke="#1a1a2e" stroke-width="2"/>
+              <text x="226" y="52" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">Poignée de recopie</text>
+              <text x="226" y="68" font-size="10" font-weight="700" fill="#e63946" text-anchor="middle">Cliquer &amp; glisser ↓</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 2 (8+9+9+9 = 35 XP) -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 2 (35 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-2')">⚡ Vérifier ce Dojo</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q1.</strong> Quelle formule exacte taper en <code>D2</code> pour calculer le coût des Kunais ? <span class="q-xp">8 XP</span></span>
+            <input type="text" class="ans-input" data-answers="=B2*C2|=C2*B2" data-xp="8" placeholder="=...">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q2.</strong> En étirant la poignée de recopie de <code>D2</code> jusqu'en <code>D5</code>, quelle formule apparaît automatiquement en <code>D4</code> ? <span class="q-xp">9 XP</span></span>
+            <input type="text" class="ans-input" data-answers="=B4*C4|=C4*B4" data-xp="9" placeholder="=...">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q3.</strong> Quel résultat (en €) s'affiche alors dans la cellule <code>D4</code> (8 parchemins à 4 €) ? <span class="q-xp">9 XP</span></span>
+            <span><input type="text" class="ans-input" data-answers="32" data-xp="9" placeholder="?"> €</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q4.</strong> Pourquoi vaut-il mieux écrire <code>=B2*C2</code> plutôt que <code>=15*2</code> ? <span class="q-xp">9 XP</span></span>
+            <select class="ans-select" data-answers="auto" data-xp="9">
+              <option value="">-- Choisir la bonne explication --</option>
+              <option value="rapide">Parce que les lettres sont plus rapides à taper</option>
+              <option value="auto">Si on modifie la quantité en B2, le total en D2 se recalcule automatiquement</option>
+              <option value="interdit">Parce que le tableur interdit d'écrire des nombres dans une formule</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-2"></div>
+        </div>
+
+        <!-- Manipulation Tableur Dojo 2 -->
+        <div class="manip-box">
+          <div class="manip-title">
+            <span>💻 Manipulation sur Tableur</span>
+            <span class="ono">SLASH!</span>
+          </div>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Taper la formule <code>=B2*C2</code> en <code>D2</code> puis appuyer sur la touche Entrée.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Utiliser la <strong>poignée de recopie</strong> de <code>D2</code> jusqu'en <code>D5</code>.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Vérifier les résultats obtenus : <code>D2 = 30</code>, <code>D3 = 30</code>, <code>D4 = 32</code> et <code>D5 = 36</code>.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 3 — LES JUTSUS SECRETS : SOMME ET MOYENNE (35 XP)
+         ====================================================================== -->
+    <article class="manga-panel" id="dojo-3">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-pill" style="background-color: var(--gold); color: var(--ink);">DOJO 3</span>
+          <h2 class="panel-title font-manga">LES JUTSUS SECRETS : SOMME ET MOYENNE</h2>
+        </div>
+        <span class="xp-pill">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="grid-2">
+          <div class="lesson-box">
+            <div class="lesson-title">🌀 Fonctions indispensables du Tableur</div>
+            <p>Au lieu d'additionner les cellules une par une, on utilise des <strong>fonctions</strong> suivies d'une plage entre parenthèses :</p>
+            <ul style="margin: 0.4rem 0 0 1.25rem;">
+              <li><code>=SOMME(A1:A10)</code> : additionne toutes les cellules de A1 à A10.</li>
+              <li><code>=MOYENNE(A1:A10)</code> : calcule la moyenne des valeurs de la plage.</li>
+              <li><code>=MAX(A1:A10)</code> : trouve la plus grande valeur.</li>
+              <li><code>=MIN(A1:A10)</code> : trouve la plus petite valeur.</li>
+            </ul>
+          </div>
+
+          <!-- Tableau Examen Chūnin -->
+          <div class="sheet-wrapper">
+            <div class="sheet-topbar">
+              <span>🎓 Examen Chūnin — Notes de Maths-Ninja (/20)</span>
+            </div>
+            <table class="sheet-table">
+              <thead>
+                <tr><th></th><th>A</th><th>B</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>1</th><td class="header-cell">Ninja</td><td class="header-cell">Note / 20</td></tr>
+                <tr><th>2</th><td class="left">Naruto</td><td>12</td></tr>
+                <tr><th>3</th><td class="left">Sakura</td><td>18</td></tr>
+                <tr><th>4</th><td class="left">Sasuke</td><td>16</td></tr>
+                <tr><th>5</th><td class="left">Hinata</td><td>14</td></tr>
+                <tr><th>6</th><td class="left">Shikamaru</td><td>20</td></tr>
+                <tr><th>7</th><td class="left total-row">MOYENNE</td><td class="total-row mystery">?</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 3 (9+8+9+9 = 35 XP) -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 3 (35 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-3')">⚡ Vérifier ce Dojo</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q1.</strong> Dans le tableau de l'Armurerie (Dojo 1), quelle formule écrire en <code>D6</code> pour calculer la somme de <code>D2</code> à <code>D5</code> ? <span class="q-xp">9 XP</span></span>
+            <input type="text" class="ans-input" data-answers="=SOMME(D2:D5)" data-xp="9" placeholder="=SOMME(...)">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q2.</strong> Quel est le montant total exact de la commande de l'Armurerie en <code>D6</code> (30 + 30 + 32 + 36) ? <span class="q-xp">8 XP</span></span>
+            <span><input type="text" class="ans-input" data-answers="128" data-xp="8" placeholder="?"> €</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q3.</strong> Dans le tableau de l'Examen Chūnin, quelle formule écrire en <code>B7</code> pour calculer la moyenne des 5 notes ? <span class="q-xp">9 XP</span></span>
+            <input type="text" class="ans-input" data-answers="=MOYENNE(B2:B6)" data-xp="9" placeholder="=MOYENNE(...)">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q4.</strong> Quelle est la moyenne exacte de cette classe ? <span class="q-xp">9 XP</span></span>
+            <span><input type="text" class="ans-input" data-answers="16" data-xp="9" placeholder="?"> / 20</span>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-3"></div>
+        </div>
+
+        <!-- Manipulation Tableur Dojo 3 -->
+        <div class="manip-box">
+          <div class="manip-title">
+            <span>💻 Manipulation sur Tableur</span>
+            <span class="ono">JUTSU!</span>
+          </div>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Calculer le total <code>D6</code> de l'Armurerie avec la fonction <code>=SOMME(D2:D5)</code>.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Sur une nouvelle feuille (ou à côté), recopier le tableau « Examen Chūnin » et calculer <code>B7</code> avec <code>=MOYENNE(B2:B6)</code>.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Tester aussi <code>=MAX(B2:B6)</code> (doit afficher 20) et <code>=MIN(B2:B6)</code> (doit afficher 12).</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 4 — PROPORTIONNALITÉ CHEZ ICHIRAKU RAMEN (35 XP)
+         ====================================================================== -->
+    <article class="manga-panel page-break" id="dojo-4">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-pill" style="background-color: var(--vermilion);">DOJO 4</span>
+          <h2 class="panel-title font-manga">PROPORTIONNALITÉ CHEZ ICHIRAKU RAMEN</h2>
+        </div>
+        <span class="xp-pill">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="lesson-box">
+          <div class="lesson-title">🍜 Mission Ravitaillement : Tableau de proportionnalité</div>
+          <p>
+            Pour fêter la réussite de l'examen, le village commande des bols de ramen chez Ichiraku au prix unique de <strong>6,50 € le bol</strong>. Le prix à payer est <strong>proportionnel</strong> au nombre de bols commandés.
+          </p>
+        </div>
+
+        <!-- Tableau Proportionnalité Ichiraku -->
+        <div class="sheet-wrapper">
+          <div class="sheet-topbar">
+            <span>🍜 Commande Ichiraku Ramen (Feuille 2)</span>
+            <span class="sheet-fx">Prix unitaire : 6,50 €</span>
+          </div>
+          <table class="sheet-table">
+            <thead>
+              <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1</th>
+                <td class="left header-cell">Nombre de bols</td>
+                <td>1</td>
+                <td>3</td>
+                <td>5</td>
+                <td>10</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <th>2</th>
+                <td class="left header-cell">Prix à payer (€)</td>
+                <td>6,5</td>
+                <td class="mystery">?</td>
+                <td class="mystery">?</td>
+                <td class="mystery">?</td>
+                <td class="mystery">?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Questions Dojo 4 (8+9+9+9 = 35 XP) -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 4 (35 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-4')">⚡ Vérifier ce Dojo</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q1.</strong> Quel est le coefficient de proportionnalité pour passer de la ligne 1 à la ligne 2 ? <span class="q-xp">8 XP</span></span>
+            <input type="text" class="ans-input" data-answers="6,5|6.5" data-xp="8" placeholder="?">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q2.</strong> Quelle formule écrire en <code>C2</code> (à partir de <code>C1</code>) pour calculer le prix de 3 bols et pouvoir la recopier vers la droite ? <span class="q-xp">9 XP</span></span>
+            <input type="text" class="ans-input" data-answers="=C1*6,5|=C1*6.5|=6,5*C1|=6.5*C1|=C1*$B$2|=$B$2*C1" data-xp="9" placeholder="=...">
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q3.</strong> Combien coûtent 12 bols de ramen (cellule <code>F2</code>) ? <span class="q-xp">9 XP</span></span>
+            <span><input type="text" class="ans-input" data-answers="78" data-xp="9" placeholder="?"> €</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q4.</strong> Avec un budget exact de <strong>130 €</strong>, combien de bols de ramen peut-on acheter ? <span class="q-xp">9 XP</span></span>
+            <span><input type="text" class="ans-input" data-answers="20" data-xp="9" placeholder="?"> bols</span>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-4"></div>
+        </div>
+
+        <!-- Manipulation Tableur Dojo 4 -->
+        <div class="manip-box">
+          <div class="manip-title">
+            <span>💻 Manipulation sur Tableur</span>
+            <span class="ono">MIAM!!</span>
+          </div>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Construire le tableau <code>A1:F2</code> dans le tableur.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Taper la formule en <code>C2</code> puis étirer la poignée de recopie vers la droite jusqu'en <code>F2</code>.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Sélectionner la plage <code>B2:F2</code> et appliquer le format <strong>Monétaire (€)</strong>.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 5 — L'ART DES GRAPHIQUES & STATISTIQUES (35 XP)
+         ====================================================================== -->
+    <article class="manga-panel" id="dojo-5">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-pill" style="background-color: var(--emerald);">DOJO 5</span>
+          <h2 class="panel-title font-manga">L'ART DES GRAPHIQUES & STATISTIQUES</h2>
+        </div>
+        <span class="xp-pill">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="grid-2">
+          <!-- Tableau des 40 missions -->
+          <div class="sheet-wrapper">
+            <div class="sheet-topbar">
+              <span>📋 Missions accomplies ce mois-ci</span>
+            </div>
+            <table class="sheet-table">
+              <thead>
+                <tr><th></th><th>A</th><th>B</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>1</th><td class="header-cell">Rang de mission</td><td class="header-cell">Nombre</td></tr>
+                <tr><th>2</th><td class="left">Rang D (Facile)</td><td>16</td></tr>
+                <tr><th>3</th><td class="left">Rang C (Moyen)</td><td>12</td></tr>
+                <tr><th>4</th><td class="left">Rang B (Difficile)</td><td>8</td></tr>
+                <tr><th>5</th><td class="left">Rang A (Expert)</td><td>4</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Graphique en bâtons SVG inline gradué de 0 à 18 -->
+          <div style="background: #ffffff; border: 3px solid var(--ink); border-radius: 8px; padding: 0.65rem; box-shadow: 4px 4px 0 var(--ink);">
+            <svg viewBox="0 0 340 205" width="100%" aria-label="Graphique en bâtons des missions par rang">
+              <text x="175" y="16" font-size="12" font-weight="900" fill="#1d3557" text-anchor="middle">Missions accomplies par Rang</text>
+              <!-- Quadrillage horizontal (0 à 18, pas de 2, y=170 pour 0, y=26 pour 18 => 8px par unité) -->
+              <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+                <line x1="42" y1="154" x2="320" y2="154"/>
+                <line x1="42" y1="138" x2="320" y2="138"/>
+                <line x1="42" y1="122" x2="320" y2="122"/>
+                <line x1="42" y1="106" x2="320" y2="106"/>
+                <line x1="42" y1="90" x2="320" y2="90"/>
+                <line x1="42" y1="74" x2="320" y2="74"/>
+                <line x1="42" y1="58" x2="320" y2="58"/>
+                <line x1="42" y1="42" x2="320" y2="42"/>
+                <line x1="42" y1="26" x2="320" y2="26"/>
+              </g>
+              <!-- Axes -->
+              <line x1="42" y1="22" x2="42" y2="170" stroke="#1a1a2e" stroke-width="2.5"/>
+              <line x1="42" y1="170" x2="322" y2="170" stroke="#1a1a2e" stroke-width="2.5"/>
+              <!-- Graduations Y -->
+              <g font-size="10" font-weight="800" fill="#334155" text-anchor="end">
+                <text x="36" y="174">0</text>
+                <text x="36" y="158">2</text>
+                <text x="36" y="142">4</text>
+                <text x="36" y="126">6</text>
+                <text x="36" y="110">8</text>
+                <text x="36" y="94">10</text>
+                <text x="36" y="78">12</text>
+                <text x="36" y="62">14</text>
+                <text x="36" y="46">16</text>
+                <text x="36" y="30">18</text>
+              </g>
+              <!-- Bâtons : 16 (h=128, y=42), 12 (h=96, y=74), 8 (h=64, y=106), 4 (h=32, y=138) -->
+              <rect x="64" y="42" width="42" height="128" fill="#2a9d8f" stroke="#1a1a2e" stroke-width="2"/>
+              <text x="85" y="37" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">16</text>
+              <text x="85" y="186" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">Rang D</text>
+
+              <rect x="132" y="74" width="42" height="96" fill="#1d3557" stroke="#1a1a2e" stroke-width="2"/>
+              <text x="153" y="69" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">12</text>
+              <text x="153" y="186" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">Rang C</text>
+
+              <rect x="200" y="106" width="42" height="64" fill="#f4a261" stroke="#1a1a2e" stroke-width="2"/>
+              <text x="221" y="101" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">8</text>
+              <text x="221" y="186" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">Rang B</text>
+
+              <rect x="268" y="138" width="42" height="32" fill="#e63946" stroke="#1a1a2e" stroke-width="2"/>
+              <text x="289" y="133" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">4</text>
+              <text x="289" y="186" font-size="11" font-weight="900" fill="#1a1a2e" text-anchor="middle">Rang A</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 5 (8+9+9+9 = 35 XP) -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 5 (35 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-5')">⚡ Vérifier ce Dojo</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q1.</strong> Combien de missions ont été réalisées au total ce mois-ci ? <span class="q-xp">8 XP</span></span>
+            <span><input type="text" class="ans-input" data-answers="40" data-xp="8" placeholder="?"> missions</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q2.</strong> Quel pourcentage du total représentent les 8 missions de Rang B ? <span class="q-xp">9 XP</span></span>
+            <span><input type="text" class="ans-input" data-answers="20|20%" data-xp="9" placeholder="?"> %</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q3.</strong> Avant de cliquer sur « Insérer un diagramme », quelle est la toute première étape indispensable ? <span class="q-xp">9 XP</span></span>
+            <select class="ans-select" data-answers="select" data-xp="9">
+              <option value="">-- Choisir la bonne réponse --</option>
+              <option value="vide">Cliquer sur une cellule vide loin du tableau</option>
+              <option value="select">Sélectionner à la souris les cellules du tableau contenant les données</option>
+              <option value="fermer">Enregistrer et fermer le fichier</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Q4.</strong> Quel type de graphique permet le mieux de visualiser la répartition en pourcentages d'un total ? <span class="q-xp">9 XP</span></span>
+            <select class="ans-select" data-answers="circulaire" data-xp="9">
+              <option value="">-- Choisir le bon graphique --</option>
+              <option value="nuage">Le nuage de points</option>
+              <option value="courbe">La courbe chronologique</option>
+              <option value="circulaire">Le diagramme circulaire (secteurs)</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-5"></div>
+        </div>
+
+        <!-- Manipulation Tableur Dojo 5 -->
+        <div class="manip-box">
+          <div class="manip-title">
+            <span>💻 Manipulation sur Tableur</span>
+            <span class="ono">CHART!</span>
+          </div>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Saisir le tableau des 40 missions (<code>A1:B5</code>) dans le tableur.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Sélectionner <code>A1:B5</code> et insérer un <strong>diagramme en bâtons (Colonnes)</strong> avec un titre et le nom des axes.</span></label>
+          <label class="check-item"><input type="checkbox" class="manip-check"> <span>Tester ensuite un <strong>diagramme circulaire (Secteurs)</strong> et afficher les étiquettes de pourcentages.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 6 — CHASSE AUX BUGS & ÉPREUVE FINALE DU GRAND TRÉSORIER (30 XP)
+         ====================================================================== -->
+    <article class="manga-panel page-break" id="dojo-6">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-pill" style="background-color: var(--gold); color: var(--ink);">DOJO 6</span>
+          <h2 class="panel-title font-manga">CHASSE AUX BUGS & ÉPREUVE FINALE DU GRAND TRÉSORIER</h2>
+        </div>
+        <span class="xp-pill">★ 30 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <!-- Partie A : Chasse aux 3 Bugs (10+10+10 = 30 XP) -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">🐞 Partie A — Débogage des 3 Parchemins Erronés (30 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-6')">⚡ Vérifier ce Dojo</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Bug 1 :</strong> Un élève tape <code>B2+C2</code> dans une cellule et le tableur affiche le texte <code>B2+C2</code> sans calculer. Pourquoi ? <span class="q-xp">10 XP</span></span>
+            <select class="ans-select" data-answers="egal" data-xp="10">
+              <option value="">-- Identifier l'erreur --</option>
+              <option value="egal">Il a oublié le signe = au tout début</option>
+              <option value="espace">Il fallait mettre des espaces autour du +</option>
+              <option value="minuscule">Il fallait écrire b2+c2 en minuscules</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Bug 2 :</strong> Un élève tape <code>=SOMME(A2;A6)</code> pour additionner 5 cellules de A2 à A6, mais le total est trop petit. Pourquoi ? <span class="q-xp">10 XP</span></span>
+            <select class="ans-select" data-answers="deuxpoints" data-xp="10">
+              <option value="">-- Identifier l'erreur --</option>
+              <option value="maj">Il ne faut pas écrire SOMME en majuscules</option>
+              <option value="deuxpoints">Le point-virgule ; n'additionne que A2 et A6 ; il faut mettre deux-points : pour la plage A2:A6</option>
+              <option value="trop">La fonction SOMME ne peut pas additionner plus de 4 cellules</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Bug 3 :</strong> Un élève tape <code>=B2 x C2</code> et le tableur affiche <code>#NOM?</code>. Que faut-il corriger ? <span class="q-xp">10 XP</span></span>
+            <select class="ans-select" data-answers="etoile" data-xp="10">
+              <option value="">-- Identifier la correction --</option>
+              <option value="etoile">Remplacer la lettre x par l'étoile *</option>
+              <option value="parenthese">Ajouter des parenthèses autour de B2</option>
+              <option value="slash">Remplacer x par la barre /</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-6"></div>
+        </div>
+
+        <!-- Partie B : Projet Final Guidé -->
+        <div class="manip-box">
+          <div class="manip-title">
+            <span>🏔️ Partie B — Projet Final Guidé : « Le Budget de l'Expédition au Mont Myōboku »</span>
+            <span class="ono">HOKAGE!</span>
+          </div>
+          <div class="project-grid">
+            <label class="project-card check-item">
+              <input type="checkbox" class="manip-check">
+              <span><strong>Étape 1 (Tableau) :</strong> Crée un tableau propre avec <strong>5 équipements d'expédition</strong> (ex : Rations, Corde, Cape, Carte, Antidote), leurs quantités et leurs prix unitaires.</span>
+            </label>
+            <label class="project-card check-item">
+              <input type="checkbox" class="manip-check">
+              <span><strong>Étape 2 (Formules) :</strong> Calcule le coût de chaque équipement avec la poignée de recopie, puis ajoute une ligne <strong>TOTAL</strong> (<code>=SOMME(...)</code>) et une ligne <strong>MOYENNE</strong> (<code>=MOYENNE(...)</code>).</span>
+            </label>
+            <label class="project-card check-item">
+              <input type="checkbox" class="manip-check">
+              <span><strong>Étape 3 (Mise en forme) :</strong> Applique des bordures, des couleurs d'en-tête, du gras sur les totaux et le format <strong>Monétaire (€)</strong> sur tous les prix.</span>
+            </label>
+            <label class="project-card check-item">
+              <input type="checkbox" class="manip-check">
+              <span><strong>Étape 4 (Graphique) :</strong> Insère un <strong>graphique en bâtons</strong> comparant le coût total de tes 5 équipements avec un titre clair.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Grille d'auto-évaluation finale (5 compétences) -->
+        <div>
+          <h3 style="font-size: 0.94rem; font-weight: 900; margin-bottom: 0.45rem; color: var(--ink-blue);">📋 Grille d'Auto-Évaluation Finale (Maths & Tableur 6ème)</h3>
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th style="text-align: left;">Compétence travaillée</th>
+                <th style="width: 100px;">Pas encore</th>
+                <th style="width: 100px;">En cours</th>
+                <th style="width: 100px;">Maîtrisé</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Me repérer dans une feuille de calcul (cellules, plages)</td>
+                <td class="center"><input type="radio" name="ev1"></td>
+                <td class="center"><input type="radio" name="ev1"></td>
+                <td class="center"><input type="radio" name="ev1"></td>
+              </tr>
+              <tr>
+                <td>Écrire une formule commençant par <code>=</code> avec les bons opérateurs (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>)</td>
+                <td class="center"><input type="radio" name="ev2"></td>
+                <td class="center"><input type="radio" name="ev2"></td>
+                <td class="center"><input type="radio" name="ev2"></td>
+              </tr>
+              <tr>
+                <td>Utiliser la poignée de recopie et les fonctions <code>SOMME</code> et <code>MOYENNE</code></td>
+                <td class="center"><input type="radio" name="ev3"></td>
+                <td class="center"><input type="radio" name="ev3"></td>
+                <td class="center"><input type="radio" name="ev3"></td>
+              </tr>
+              <tr>
+                <td>Compléter un tableau de proportionnalité et calculer un pourcentage</td>
+                <td class="center"><input type="radio" name="ev4"></td>
+                <td class="center"><input type="radio" name="ev4"></td>
+                <td class="center"><input type="radio" name="ev4"></td>
+              </tr>
+              <tr>
+                <td>Créer un graphique adapté (bâtons ou circulaire) et corriger des bugs de formules</td>
+                <td class="center"><input type="radio" name="ev5"></td>
+                <td class="center"><input type="radio" name="ev5"></td>
+                <td class="center"><input type="radio" name="ev5"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         PIED DE PAGE / BARÈME DES RANGS SHINOBI
+         ====================================================================== -->
+    <footer class="manga-panel" style="padding: 0.9rem 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+      <div>
+        <strong style="font-size: 0.94rem;">🏆 Barème des Rangs de l'Académie des Intendants Shinobi :</strong>
+        <p style="font-size: 0.82rem; color: #334155; margin-top: 0.15rem;">
+          0–49 XP : <strong>Apprenti Marchand</strong> • 50–109 XP : <strong>Intendant Genin</strong> • 110–169 XP : <strong>Trésorier Chūnin</strong> • 170–200 XP : <strong>Grand Maître Hokage des Comptes</strong>
+        </p>
+      </div>
+      <div style="border: 2.5px solid var(--ink); border-radius: 6px; padding: 0.35rem 0.9rem; background-color: var(--soft-yellow); text-align: center;">
+        <span style="display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;">Score Final</span>
+        <span class="font-manga" style="font-size: 1.25rem;" id="print-score-bottom">____ / 200 XP</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Notification toast discrète -->
+  <div class="toast no-print" id="toast-msg"></div>
+
+  <!-- ========================================================================
+       LOGIQUE JAVASCRIPT AUTONOME (VÉRIFICATION, XP, RANGS & SAUVEGARDE)
+       ======================================================================== -->
+  <script>
+    const STORAGE_KEY = 'tp_tableur_shinobi_6e_v1';
+
+    /**
+     * Normalise une chaîne saisie par l'élève (insensible à la casse et aux espaces).
+     */
+    function normalize(str) {
+      return String(str || '').trim().replace(/\s+/g, '').toLowerCase();
+    }
+
+    /**
+     * Synchronise les champs Nom/Prénom & Classe avec le cartouche imprimable.
+     */
+    function syncStudentInfo() {
+      const nameVal = document.getElementById('st-name').value.trim();
+      const classVal = document.getElementById('st-class').value.trim();
+      document.getElementById('print-name').textContent = nameVal || '________________________';
+      document.getElementById('print-class').textContent = classVal || '____________';
+      saveState();
+    }
+
+    /**
+     * Vérifie toutes les questions d'un Dojo donné, colore les champs
+     * et affiche un message pédagogique précis de Sensei Kurokawa.
+     */
+    function verifyDojo(dojoId) {
+      const dojoEl = document.getElementById(dojoId);
+      const fields = dojoEl.querySelectorAll('.ans-input[data-answers], .ans-select[data-answers]');
+      let correctCount = 0;
+
+      fields.forEach(field => {
+        const accepted = field.getAttribute('data-answers').split('|').map(normalize);
+        const userVal = normalize(field.value);
+
+        field.classList.remove('is-correct', 'is-wrong');
+        if (userVal !== '' && accepted.includes(userVal)) {
+          field.classList.add('is-correct');
+          correctCount++;
+        } else {
+          field.classList.add('is-wrong');
+        }
+      });
+
+      const fb = document.getElementById('fb-' + dojoId);
+      fb.classList.remove('success', 'partial');
+      fb.classList.add('show');
+
+      if (correctCount === fields.length) {
+        fb.classList.add('success');
+        fb.textContent = `🔥 Sensei Kurokawa : « YOSH ! Sans-faute sur ce Dojo (${correctCount}/${fields.length}) ! Tes comptes sont dignes d'un futur Hokage ! »`;
+      } else {
+        fb.classList.add('partial');
+        fb.textContent = `⚡ Sensei Kurokawa : « Tu as ${correctCount}/${fields.length} bonne(s) réponse(s). Relis bien le parchemin du savoir pour corriger les cases rouges, puis clique à nouveau sur Vérifier ! »`;
+      }
+
+      recalculateXP();
+      saveState();
+    }
+
+    /**
+     * Recalcule le score total d'XP (sur 200 XP exactement) et met à jour le rang Shinobi.
+     */
+    function recalculateXP() {
+      let totalXP = 0;
+      document.querySelectorAll('.is-correct[data-xp]').forEach(el => {
+        totalXP += parseInt(el.getAttribute('data-xp'), 10) || 0;
+      });
+
+      document.getElementById('xp-current').textContent = totalXP;
+      document.getElementById('xp-fill').style.width = Math.round((totalXP / 200) * 100) + '%';
+      document.getElementById('print-score-top').textContent = `${totalXP} / 200 XP`;
+      document.getElementById('print-score-bottom').textContent = `${totalXP} / 200 XP`;
+
+      let rank = 'APPRENTI MARCHAND';
+      if (totalXP >= 170) {
+        rank = 'GRAND MAÎTRE HOKAGE DES COMPTES 👑';
+      } else if (totalXP >= 110) {
+        rank = 'TRÉSORIER CHŪNIN ⚡';
+      } else if (totalXP >= 50) {
+        rank = 'INTENDANT GENIN 📊';
+      }
+      document.getElementById('rank-display').textContent = rank;
+    }
+
+    /**
+     * Affiche une notification toast discrète.
+     */
+    function showToast(msg) {
+      const t = document.getElementById('toast-msg');
+      t.textContent = msg;
+      t.classList.add('visible');
+      setTimeout(() => t.classList.remove('visible'), 2500);
+    }
+
+    /**
+     * Sauvegarde locale sécurisée (sans erreur si localStorage est bloqué).
+     */
+    function saveState() {
+      try {
+        const inputs = Array.from(document.querySelectorAll('.ans-input, .ans-select')).map(el => ({
+          val: el.value,
+          cls: el.classList.contains('is-correct') ? 'is-correct' : (el.classList.contains('is-wrong') ? 'is-wrong' : '')
+        }));
+        const checks = Array.from(document.querySelectorAll('.manip-check')).map(cb => cb.checked);
+        const state = {
+          name: document.getElementById('st-name').value,
+          cls: document.getElementById('st-class').value,
+          inputs,
+          checks
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignoré silencieusement si le stockage local est désactivé
+      }
+    }
+
+    /**
+     * Restaure la sauvegarde locale au chargement de la page.
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        if (state.name) document.getElementById('st-name').value = state.name;
+        if (state.cls) document.getElementById('st-class').value = state.cls;
+        syncStudentInfo();
+
+        const fields = document.querySelectorAll('.ans-input, .ans-select');
+        if (Array.isArray(state.inputs)) {
+          state.inputs.forEach((item, idx) => {
+            if (fields[idx]) {
+              fields[idx].value = item.val || '';
+              if (item.cls) fields[idx].classList.add(item.cls);
+            }
+          });
+        }
+
+        const cbs = document.querySelectorAll('.manip-check');
+        if (Array.isArray(state.checks)) {
+          state.checks.forEach((checked, idx) => {
+            if (cbs[idx]) cbs[idx].checked = !!checked;
+          });
+        }
+        recalculateXP();
+      } catch (e) {
+        // Ignoré silencieusement
+      }
+    }
+
+    /**
+     * Réinitialise entièrement la fiche et efface la sauvegarde locale.
+     */
+    function resetAll() {
+      document.querySelectorAll('.ans-input').forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('is-correct', 'is-wrong');
+      });
+      document.querySelectorAll('.ans-select').forEach(sel => {
+        sel.selectedIndex = 0;
+        sel.classList.remove('is-correct', 'is-wrong');
+      });
+      document.querySelectorAll('.manip-check').forEach(cb => cb.checked = false);
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.dojo-feedback').forEach(fb => {
+        fb.classList.remove('show', 'success', 'partial');
+        fb.textContent = '';
+      });
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      recalculateXP();
+      showToast('↺ Fiche réinitialisée ! Prêt pour un nouvel entraînement.');
+    }
+
+    // Écouteurs sur les cases à cocher de manipulation pour sauvegarder l'avancement
+    document.querySelectorAll('.manip-check').forEach(cb => {
+      cb.addEventListener('change', saveState);
+    });
+
+    // Chargement initial
+    window.addEventListener('DOMContentLoaded', loadState);
+  </script>
+</body>
+</html>
