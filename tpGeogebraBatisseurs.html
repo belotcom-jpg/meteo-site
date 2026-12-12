@@ -1,1 +1,1668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP GeoGebra & Maths 6ème - L'Académie des Bâtisseurs</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES & STYLES MANGA SHONEN (100% AUTONOME HORS-LIGNE)
+       ========================================================================== */
+    :root {
+      --ink: #111827;
+      --paper: #ffffff;
+      --bg: #f1f5f9;
+      --shonen-red: #dc2626;
+      --shonen-yellow: #facc15;
+      --shonen-blue: #2563eb;
+      --ggb-blue: #1d4ed8;
+      --ggb-red: #e11d48;
+      --ggb-green: #059669;
+      --ggb-purple: #7c3aed;
+      --ggb-amber: #d97706;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      /* Trame manga (halftone) subtile en arrière-plan */
+      background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
+      padding-bottom: 4rem;
+    }
+
+    /* Typographies expressives avec fallbacks système fiables */
+    .font-manga {
+      font-family: 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .font-speech {
+      font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    }
+
+    /* ==========================================================================
+       BARRE DE PROGRESSION FIXE (MASQUÉE À L'IMPRESSION)
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--ink);
+      color: #ffffff;
+      border-bottom: 4px solid var(--shonen-yellow);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .top-bar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .xp-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      background-color: var(--shonen-yellow);
+      color: var(--ink);
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      font-size: 1rem;
+      transform: rotate(-1.5deg);
+      box-shadow: 2px 2px 0px rgba(255, 255, 255, 0.35);
+    }
+
+    .xp-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .xp-bar-track {
+      width: 150px;
+      height: 11px;
+      background-color: #334155;
+      border-radius: 999px;
+      border: 1.5px solid #94a3b8;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #facc15, #f97316, #ef4444);
+      transition: width 0.35s ease;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-print {
+      background-color: var(--shonen-yellow);
+      color: var(--ink);
+      border-color: #ffffff;
+    }
+    .btn-print:hover { background-color: #fde047; }
+
+    .btn-reset {
+      background-color: #334155;
+      color: #ffffff;
+      border-color: #94a3b8;
+    }
+    .btn-reset:hover { background-color: #475569; }
+
+    .btn-verify {
+      background-color: #10b981;
+      color: #ffffff;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+    .btn-verify:hover { background-color: #059669; }
+
+    /* ==========================================================================
+       CONTENEUR PRINCIPAL & CASES DE MANGA (PANELS)
+       ========================================================================== */
+    .container {
+      max-width: 1040px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .manga-panel {
+      background-color: var(--paper);
+      border: 4px solid var(--ink);
+      box-shadow: 7px 7px 0px var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel-header {
+      background-color: var(--ink);
+      color: #ffffff;
+      padding: 0.65rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .panel-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .dojo-tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      border: 2px solid #ffffff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .panel-title {
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .xp-tag {
+      color: var(--shonen-yellow);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .panel-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* En-tête héroïque avec trame jaune */
+    .hero-banner {
+      background-color: #fef08a;
+      background-image: radial-gradient(#eab308 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+      padding: 1.25rem;
+      border-bottom: 4px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background-color: var(--shonen-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      margin-bottom: 0.4rem;
+      transform: rotate(-1deg);
+    }
+
+    .hero-title {
+      font-size: 2.15rem;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .student-box {
+      background-color: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      box-shadow: 4px 4px 0px var(--ink);
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+    }
+
+    .student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .student-row label {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .student-input {
+      border: none;
+      border-bottom: 2px solid var(--ink);
+      background-color: #fefce8;
+      padding: 0.15rem 0.35rem;
+      font-weight: 700;
+      width: 155px;
+      font-size: 0.85rem;
+    }
+    .student-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-bottom-color: var(--shonen-blue);
+    }
+
+    /* Bulle de dialogue Sensei Kibo */
+    .sensei-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background-color: #ffffff;
+    }
+
+    .sensei-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      flex-shrink: 0;
+      background-color: #dbeafe;
+      overflow: hidden;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background-color: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      box-shadow: 4px 4px 0px var(--ink);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 9px 13px 9px 0;
+      border-style: solid;
+      border-color: transparent var(--ink) transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 6px 10px 6px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       BADGES OUTILS GEOGEBRA & GRILLES INTERNES
+       ========================================================================== */
+    .tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #eff6ff;
+      border: 2px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+    }
+
+    .tools-label {
+      font-weight: 900;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #1e3a8a;
+      margin-right: 0.25rem;
+    }
+
+    .ggb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .ggb-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .schema-card {
+      background-color: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.65rem;
+      box-shadow: 4px 4px 0px var(--ink);
+      text-align: center;
+    }
+
+    .schema-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 0.35rem;
+    }
+
+    /* Étapes GeoGebra à cocher */
+    .steps-box {
+      background-color: #f8fafc;
+      border: 2px dashed var(--ink);
+      border-radius: 8px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .steps-title {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 0.25rem 0.35rem;
+      border-radius: 6px;
+      transition: background-color 0.15s;
+    }
+
+    .step-item:hover {
+      background-color: #e2e8f0;
+    }
+
+    .step-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--shonen-red);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Zone de questions interactives */
+    .quiz-box {
+      border: 2.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.45rem;
+    }
+
+    .quiz-title {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .q-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.45rem 0.6rem;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .q-label {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .ninja-input, .ninja-select {
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.3rem 0.5rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background-color: #fefce8;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .ninja-input {
+      width: 95px;
+      text-align: center;
+    }
+
+    .ninja-select {
+      cursor: pointer;
+      min-width: 145px;
+    }
+
+    .ninja-input:focus, .ninja-select:focus {
+      outline: none;
+      background-color: #ffffff;
+      box-shadow: 2px 2px 0px var(--shonen-blue);
+    }
+
+    .is-correct {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+
+    .is-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* Feedback immédiat par Dojo */
+    .dojo-feedback {
+      display: none;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .dojo-feedback.show { display: block; }
+    .dojo-feedback.success {
+      background-color: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .dojo-feedback.partial {
+      background-color: #fef3c7;
+      border-color: #b45309;
+      color: #78350f;
+    }
+
+    /* Onomatopée manga */
+    .ono {
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      color: var(--shonen-yellow);
+      -webkit-text-stroke: 1.5px var(--ink);
+      text-shadow: 2px 2px 0px var(--ink);
+      font-size: 1.35rem;
+      display: inline-block;
+      transform: rotate(-3deg);
+      user-select: none;
+    }
+
+    /* Tableau d'auto-évaluation & Projet */
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .eval-table th, .eval-table td {
+      border: 2px solid var(--ink);
+      padding: 0.45rem 0.6rem;
+    }
+    .eval-table th {
+      background-color: #e2e8f0;
+      font-weight: 900;
+      text-align: center;
+    }
+    .eval-table td.center {
+      text-align: center;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .project-card {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background-color: #fefce8;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* Toast discret pour la réinitialisation */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--ink);
+      color: #ffffff;
+      border: 3px solid var(--shonen-yellow);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 200;
+    }
+    .toast.visible { opacity: 1; }
+
+    /* Responsive Mobile */
+    @media (max-width: 780px) {
+      .grid-2, .project-grid {
+        grid-template-columns: 1fr;
+      }
+      .sensei-row {
+        flex-direction: column;
+        text-align: center;
+      }
+      .speech-bubble::after, .speech-bubble::before {
+        display: none;
+      }
+      .hero-title {
+        font-size: 1.65rem;
+      }
+    }
+
+    /* ==========================================================================
+       OPTIMISATION IMPRESSION A4 (@media print)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 11mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 9.5pt;
+        line-height: 1.3;
+        padding-bottom: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        margin: 0;
+        padding: 0;
+        gap: 12px;
+      }
+
+      .manga-panel {
+        box-shadow: none !important;
+        border: 2.5px solid #000000 !important;
+        border-radius: 6px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .panel-header {
+        background-color: #111827 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 5px 10px;
+      }
+
+      .hero-banner, .tools-bar, .project-card, .steps-box, .q-row {
+        background-color: #ffffff !important;
+        background-image: none !important;
+      }
+
+      .student-box, .speech-bubble, .schema-card, .ggb-badge {
+        box-shadow: none !important;
+        border: 1.5px solid #000000 !important;
+      }
+
+      .ninja-input, .ninja-select {
+        background-color: #ffffff !important;
+        border: 1.5px solid #000000 !important;
+      }
+
+      .page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       BARRE DE PROGRESSION FIXE (MASQUÉE À L'IMPRESSION)
+       ======================================================================== -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="xp-cluster">
+        <div class="rank-badge font-manga" id="rank-display">APPRENTI</div>
+        <div class="xp-meter">
+          <div><span id="xp-current" style="color: #facc15;">0</span> / 200 XP</div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-reset" onclick="resetAll()">↺ Réinitialiser</button>
+        <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Imprimer la fiche (A4)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         EN-TÊTE MANGA & CARTOUCHE ÉLÈVE
+         ====================================================================== -->
+    <section class="manga-panel">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-kicker">Travaux Pratiques Mathématiques & Géométrie Dynamique • 6ème</span>
+          <h1 class="hero-title font-manga">L'ACADÉMIE DES BÂTISSEURS</h1>
+          <p class="hero-sub">Mission GeoGebra 6ème — 6 Dojos pour maîtriser les tracés, les angles et la symétrie !</p>
+        </div>
+
+        <div class="student-box">
+          <div class="student-row">
+            <label for="st-nom">Nom :</label>
+            <input id="st-nom" type="text" class="student-input" placeholder="................">
+          </div>
+          <div class="student-row">
+            <label for="st-prenom">Prénom :</label>
+            <input id="st-prenom" type="text" class="student-input" placeholder="................">
+          </div>
+          <div class="student-row">
+            <label for="st-classe">Classe :</label>
+            <input id="st-classe" type="text" class="student-input" placeholder="6ème ....">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bulle de Sensei Kibo -->
+      <div class="sensei-row">
+        <div class="sensei-avatar" aria-label="Sensei Kibo, le Maître Géomètre">
+          <svg viewBox="0 0 100 100" width="78" height="78">
+            <circle cx="50" cy="50" r="48" fill="#dbeafe"/>
+            <!-- Cheveux manga -->
+            <polygon points="16,44 10,20 28,28 42,10 55,24 72,10 78,28 92,22 84,45" fill="#1e293b" stroke="#111827" stroke-width="2.5"/>
+            <!-- Visage -->
+            <path d="M26,42 Q26,80 50,85 Q74,80 74,42 Z" fill="#fed7aa" stroke="#111827" stroke-width="2.5"/>
+            <!-- Bandeau de géomètre avec équerre -->
+            <rect x="23" y="33" width="54" height="13" rx="3" fill="#2563eb" stroke="#111827" stroke-width="2.5"/>
+            <rect x="38" y="35" width="24" height="9" rx="2" fill="#e2e8f0" stroke="#111827" stroke-width="1.5"/>
+            <polygon points="45,42 55,42 45,36" fill="none" stroke="#111827" stroke-width="1.5"/>
+            <!-- Lunettes de précision -->
+            <rect x="30" y="51" width="16" height="10" rx="2" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+            <rect x="54" y="51" width="16" height="10" rx="2" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+            <line x1="46" y1="56" x2="54" y2="56" stroke="#111827" stroke-width="2"/>
+            <circle cx="38" cy="56" r="2.2" fill="#111827"/>
+            <circle cx="62" cy="56" r="2.2" fill="#111827"/>
+            <!-- Sourire -->
+            <path d="M41,70 Q50,76 59,70" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Kimono -->
+            <path d="M22,96 L34,82 L50,90 L66,82 L78,96 Z" fill="#1e293b" stroke="#111827" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="speech-bubble font-speech">
+          <strong>Sensei Kibo :</strong> « Bienvenue, jeune Bâtisseur ! Dans ce tournoi, tu vas utiliser <strong>GeoGebra</strong> pour invoquer des figures géométriques dynamiques. Coche chaque étape réussie sur l'ordinateur, réponds aux énigmes mathématiques puis clique sur <strong>Vérifier</strong> pour grimper jusqu'au rang de <strong>Grand Maître Hokage (200 XP)</strong> ! »
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DOJO 1 : L'INVOCATION DES TRACÉS [30 XP]
+         ====================================================================== -->
+    <article class="manga-panel" id="dojo-1">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-tag" style="background-color: var(--ggb-blue);">DOJO 1</span>
+          <h2 class="panel-title font-manga">L'INVOCATION DES TRACÉS (NOTATIONS & OUTILS)</h2>
+        </div>
+        <span class="xp-tag">★ 30 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <!-- Outils GeoGebra -->
+        <div class="tools-bar">
+          <span class="tools-label">Outils GeoGebra :</span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/><text x="16" y="10" font-size="9" font-weight="900">A</text></svg>
+            Point
+          </span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="4" y1="18" x2="20" y2="6" stroke="#111827" stroke-width="2.5"/><circle cx="4" cy="18" r="3" fill="#1d4ed8"/><circle cx="20" cy="6" r="3" fill="#1d4ed8"/></svg>
+            Segment
+          </span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="2" y1="20" x2="22" y2="4" stroke="#111827" stroke-width="2"/><circle cx="8" cy="15" r="2.8" fill="#1d4ed8"/><circle cx="16" cy="9" r="2.8" fill="#1d4ed8"/></svg>
+            Droite
+          </span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="5" y1="18" x2="22" y2="5" stroke="#111827" stroke-width="2"/><circle cx="5" cy="18" r="3" fill="#e11d48"/><circle cx="14" cy="11" r="2.8" fill="#1d4ed8"/></svg>
+            Demi-droite
+          </span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20" stroke="#111827" stroke-width="2"/><line x1="20" y1="4" x2="4" y2="20" stroke="#111827" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#e11d48"/></svg>
+            Intersection
+          </span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Consignes GeoGebra -->
+          <div class="steps-box">
+            <div class="steps-title">
+              <span>💻 Manipulations sur GeoGebra (+2 XP par étape)</span>
+              <span class="ono">DRAW!</span>
+            </div>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>1.</strong> Ouvre GeoGebra Géométrie. Fais un clic droit sur le fond blanc pour <strong>afficher la grille</strong> et <strong>masquer les axes</strong>.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>2.</strong> Place trois points alignés <strong>A, B, C</strong> sur une ligne horizontale de la grille (avec AB = 4 carreaux et BC = 3 carreaux), puis un point <strong>D</strong> au-dessus.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>3.</strong> Trace la <strong>droite (AB)</strong>, le <strong>segment [AD]</strong> et la <strong>demi-droite [BD)</strong>.</span>
+            </label>
+          </div>
+
+          <!-- Schéma SVG Dojo 1 -->
+          <div class="schema-card">
+            <svg viewBox="0 0 320 155" width="100%" aria-label="Schéma points A, B, C alignés sur (d) et D en dehors">
+              <!-- Droite (d) -->
+              <line x1="15" y1="115" x2="305" y2="115" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="288" y="105" font-size="13" font-weight="900" fill="#1d4ed8">(d)</text>
+              <!-- Segment [AD] -->
+              <line x1="55" y1="115" x2="185" y2="32" stroke="#111827" stroke-width="2.5"/>
+              <!-- Demi-droite [BD) -->
+              <line x1="165" y1="115" x2="195" y2="10" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3"/>
+              <!-- Accolades mesures -->
+              <path d="M55,126 L55,134 L165,134 L165,126" fill="none" stroke="#475569" stroke-width="1.5"/>
+              <text x="110" y="148" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">4 cm</text>
+              <path d="M165,126 L165,134 L250,134 L250,126" fill="none" stroke="#475569" stroke-width="1.5"/>
+              <text x="207" y="148" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">3 cm</text>
+              <!-- Points -->
+              <circle cx="55" cy="115" r="4.5" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/>
+              <text x="45" y="105" font-size="14" font-weight="900">A</text>
+              <circle cx="165" cy="115" r="4.5" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/>
+              <text x="152" y="105" font-size="14" font-weight="900">B</text>
+              <circle cx="250" cy="115" r="4.5" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/>
+              <text x="245" y="105" font-size="14" font-weight="900">C</text>
+              <circle cx="185" cy="32" r="4.5" fill="#e11d48" stroke="#111827" stroke-width="1.5"/>
+              <text x="197" y="36" font-size="14" font-weight="900" fill="#e11d48">D</text>
+            </svg>
+            <div class="schema-caption">A, B, C sont alignés sur la droite (d) ; D est en dehors.</div>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 1 -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 1 (24 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-1')">⚡ Vérifier le Dojo 1</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>1.1</strong> Quelle est la notation correcte du <strong>segment</strong> d'extrémités A et D ?</span>
+            <select class="ninja-select" data-answer="[AD]" data-xp="6">
+              <option value="">-- Choisir --</option>
+              <option value="[AD]">[AD]</option>
+              <option value="(AD)">(AD)</option>
+              <option value="[AD)">[AD)</option>
+              <option value="AD">AD</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>1.2</strong> Quelle est la notation mathématique de la <strong>longueur</strong> entre A et C ?</span>
+            <select class="ninja-select" data-answer="AC" data-xp="6">
+              <option value="">-- Choisir --</option>
+              <option value="[AC]">[AC]</option>
+              <option value="(AC)">(AC)</option>
+              <option value="AC">AC</option>
+              <option value="[AC)">[AC)</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>1.3</strong> Sachant que AB = 4 cm, BC = 3 cm et que B ∈ [AC], combien mesure la longueur AC (en cm) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="7" data-xp="6" placeholder="?"> cm</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>1.4</strong> Le point D appartient-il à la droite (AB) ?</span>
+            <select class="ninja-select" data-answer="not-in" data-xp="6">
+              <option value="">-- Choisir --</option>
+              <option value="in">D ∈ (AB)</option>
+              <option value="not-in">D ∉ (AB)</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-1"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 2 : LES TECHNIQUES PARALLÈLES ET PERPENDICULAIRES [35 XP]
+         ====================================================================== -->
+    <article class="manga-panel page-break" id="dojo-2">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-tag" style="background-color: var(--ggb-green);">DOJO 2</span>
+          <h2 class="panel-title font-manga">LES TECHNIQUES PARALLÈLES ET PERPENDICULAIRES</h2>
+        </div>
+        <span class="xp-tag">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="tools-bar">
+          <span class="tools-label">Outils GeoGebra :</span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="3" y1="19" x2="21" y2="19" stroke="#111827" stroke-width="2"/><line x1="12" y1="3" x2="12" y2="19" stroke="#1d4ed8" stroke-width="2.5"/><rect x="12" y="13" width="6" height="6" fill="none" stroke="#e11d48" stroke-width="1.5"/></svg>
+            Droite perpendiculaire
+          </span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="4" y1="16" x2="20" y2="6" stroke="#111827" stroke-width="2"/><line x1="4" y1="22" x2="20" y2="12" stroke="#1d4ed8" stroke-width="2.5"/></svg>
+            Droite parallèle
+          </span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="4" y1="19" x2="20" y2="19" stroke="#111827" stroke-width="2"/><line x1="4" y1="19" x2="17" y2="6" stroke="#111827" stroke-width="2"/><path d="M12,19 A8,8 0 0,0 10,13" fill="none" stroke="#059669" stroke-width="2.5"/></svg>
+            Angle
+          </span>
+        </div>
+
+        <div class="grid-2">
+          <div class="steps-box">
+            <div class="steps-title">
+              <span>💻 Manipulations sur GeoGebra (+2 XP par étape)</span>
+              <span class="ono">90°!!</span>
+            </div>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>1.</strong> Trace une droite <strong>(r)</strong> qui représente la rivière, puis place deux points <strong>A</strong> et <strong>B</strong> en dehors de (r).</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>2.</strong> Avec l'outil <em>Droite perpendiculaire</em>, trace <strong>(d₁)</strong> perpendiculaire à (r) passant par A, puis <strong>(d₂)</strong> perpendiculaire à (r) passant par B.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>3.</strong> Utilise l'outil <em>Angle</em> pour afficher et vérifier les angles de <strong>90°</strong>.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>4.</strong> Prends la flèche <strong>Déplacer</strong> et fais pivoter la rivière (r) : observe comment (d₁) et (d₂) bougent ensemble !</span>
+            </label>
+          </div>
+
+          <!-- Schéma SVG Dojo 2 -->
+          <div class="schema-card">
+            <svg viewBox="0 0 320 155" width="100%" aria-label="Droites d1 et d2 perpendiculaires à r">
+              <!-- Rivière (r) -->
+              <line x1="15" y1="115" x2="305" y2="115" stroke="#2563eb" stroke-width="3.5"/>
+              <text x="285" y="105" font-size="14" font-weight="900" fill="#2563eb">(r)</text>
+              <!-- Perpendiculaire (d1) -->
+              <line x1="95" y1="15" x2="95" y2="145" stroke="#111827" stroke-width="2.5"/>
+              <text x="70" y="28" font-size="13" font-weight="900">(d₁)</text>
+              <!-- Perpendiculaire (d2) -->
+              <line x1="225" y1="15" x2="225" y2="145" stroke="#111827" stroke-width="2.5"/>
+              <text x="233" y="28" font-size="13" font-weight="900">(d₂)</text>
+              <!-- Codages angles droits -->
+              <rect x="95" y="100" width="15" height="15" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <rect x="225" y="100" width="15" height="15" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <!-- Points A et B -->
+              <circle cx="95" cy="52" r="4.5" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
+              <text x="104" y="56" font-size="14" font-weight="900">A</text>
+              <circle cx="225" cy="40" r="4.5" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
+              <text x="234" y="44" font-size="14" font-weight="900">B</text>
+            </svg>
+            <div class="schema-caption">(d₁) ⊥ (r) et (d₂) ⊥ (r) : les deux ponts restent toujours parallèles !</div>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 2 -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 2 (27 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-2')">⚡ Vérifier le Dojo 2</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>2.1</strong> Quelle est la mesure (en degrés) de l'angle formé par deux droites perpendiculaires ?</span>
+            <span><input type="text" class="ninja-input" data-answer="90" data-xp="9" placeholder="?"> °</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>2.2</strong> Propriété : Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont ... entre elles.</span>
+            <select class="ninja-select" data-answer="parallèles" data-xp="9">
+              <option value="">-- Choisir --</option>
+              <option value="parallèles">parallèles</option>
+              <option value="perpendiculaires">perpendiculaires</option>
+              <option value="sécantes">sécantes</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>2.3</strong> Traduction en symboles : (d₁) ⊥ (r) et (d₂) ⊥ (r), donc (d₁) ... (d₂).</span>
+            <select class="ninja-select" data-answer="//" data-xp="9">
+              <option value="">-- Choisir --</option>
+              <option value="//">//</option>
+              <option value="⊥">⊥</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-2"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 3 : LES CERCLES DU SHARINGAN ET LE TRIANGLE SACRÉ [35 XP]
+         ====================================================================== -->
+    <article class="manga-panel" id="dojo-3">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-tag" style="background-color: var(--ggb-red);">DOJO 3</span>
+          <h2 class="panel-title font-manga">LES CERCLES DU SHARINGAN ET LE TRIANGLE SACRÉ</h2>
+        </div>
+        <span class="xp-tag">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="tools-bar">
+          <span class="tools-label">Outils GeoGebra :</span>
+          <span class="ggb-badge">Segment de longueur donnée</span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="#e11d48"/></svg>
+            Cercle (centre-rayon)
+          </span>
+          <span class="ggb-badge">Intersection</span>
+          <span class="ggb-badge">Polygone</span>
+          <span class="ggb-badge">Distance ou Longueur</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="steps-box">
+            <div class="steps-title">
+              <span>💻 Manipulations sur GeoGebra (+2 XP par étape)</span>
+              <span class="ono">RING!!</span>
+            </div>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>1.</strong> Trace un <strong>segment [AB] de longueur donnée 6</strong>.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>2.</strong> Trace le <strong>cercle de centre A et de rayon 5</strong>, puis le <strong>cercle de centre B et de rayon 4</strong>.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>3.</strong> Place le point d'<strong>intersection C</strong> des deux cercles (celui du haut).</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>4.</strong> Trace le <strong>polygone ABC</strong> et vérifie ses longueurs avec <em>Distance ou Longueur</em>.</span>
+            </label>
+          </div>
+
+          <!-- Schéma SVG Dojo 3 -->
+          <div class="schema-card">
+            <svg viewBox="0 0 320 175" width="100%" aria-label="Construction d'un triangle par intersection de deux cercles">
+              <!-- Cercles -->
+              <circle cx="105" cy="120" r="75" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>
+              <circle cx="195" cy="120" r="60" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5,4"/>
+              <!-- Triangle ABC -->
+              <polygon points="105,120 195,120 161,69" fill="rgba(250, 204, 21, 0.28)" stroke="#111827" stroke-width="2.5"/>
+              <!-- Labels côtés -->
+              <text x="150" y="137" font-size="12" font-weight="900" text-anchor="middle">6</text>
+              <text x="122" y="90" font-size="12" font-weight="900" fill="#1d4ed8">5</text>
+              <text x="184" y="92" font-size="12" font-weight="900" fill="#e11d48">4</text>
+              <!-- Points -->
+              <circle cx="105" cy="120" r="4" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/>
+              <text x="90" y="128" font-size="13" font-weight="900">A</text>
+              <circle cx="195" cy="120" r="4" fill="#e11d48" stroke="#111827" stroke-width="1.5"/>
+              <text x="202" y="128" font-size="13" font-weight="900">B</text>
+              <circle cx="161" cy="69" r="4.5" fill="#111827"/>
+              <text x="160" y="59" font-size="13" font-weight="900" text-anchor="middle">C</text>
+            </svg>
+            <div class="schema-caption">Le point C appartient aux deux cercles : AC = 5 et BC = 4.</div>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 3 -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 3 (27 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-3')">⚡ Vérifier le Dojo 3</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>3.1</strong> Si un cercle a pour rayon <strong>4,5 cm</strong>, quel est son diamètre (en cm) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="9" data-xp="7" placeholder="?"> cm</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>3.2</strong> Si un cercle a pour diamètre <strong>13 cm</strong>, quel est son rayon (en cm) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="6.5" data-xp="7" placeholder="?"> cm</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>3.3</strong> Quel est le périmètre du triangle ABC (AB = 6, AC = 5, BC = 4) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="15" data-xp="6" placeholder="?"> unités</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>3.4</strong> Si on place deux points M et N sur un même cercle de centre O, quelle est la nature du triangle OMN ?</span>
+            <select class="ninja-select" data-answer="isocèle en O" data-xp="7">
+              <option value="">-- Choisir --</option>
+              <option value="isocèle en O">isocèle en O</option>
+              <option value="rectangle en O">rectangle en O</option>
+              <option value="quelconque">quelconque</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-3"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 4 : LA MÉDIATRICE, LAME DE L'ÉQUILIBRE [35 XP]
+         ====================================================================== -->
+    <article class="manga-panel page-break" id="dojo-4">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-tag" style="background-color: var(--ggb-purple);">DOJO 4</span>
+          <h2 class="panel-title font-manga">LA MÉDIATRICE, LAME DE L'ÉQUILIBRE</h2>
+        </div>
+        <span class="xp-tag">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="tools-bar">
+          <span class="tools-label">Outils GeoGebra :</span>
+          <span class="ggb-badge">Milieu ou centre</span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="3" y1="14" x2="21" y2="14" stroke="#111827" stroke-width="2"/><line x1="12" y1="2" x2="12" y2="22" stroke="#7c3aed" stroke-width="2.5"/><circle cx="3" cy="14" r="2.5" fill="#1d4ed8"/><circle cx="21" cy="14" r="2.5" fill="#1d4ed8"/></svg>
+            Médiatrice
+          </span>
+          <span class="ggb-badge">Point sur objet</span>
+          <span class="ggb-badge">Distance ou Longueur</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="steps-box">
+            <div class="steps-title">
+              <span>💻 Manipulations sur GeoGebra (+2 XP par étape)</span>
+              <span class="ono">SLASH!</span>
+            </div>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>1.</strong> Place deux villages <strong>A</strong> et <strong>B</strong> reliés par un segment de longueur <strong>8</strong>.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>2.</strong> Construis la <strong>médiatrice (m)</strong> du segment [AB] avec l'outil <em>Médiatrice</em>.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>3.</strong> Place un point <strong>T</strong> (le Trésor) sur (m) avec <em>Point sur objet</em>, puis trace les segments [TA] et [TB].</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>4.</strong> Affiche les longueurs TA et TB, puis fais glisser T le long de (m) pour observer l'équilibre parfait !</span>
+            </label>
+          </div>
+
+          <!-- Schéma SVG Dojo 4 -->
+          <div class="schema-card">
+            <svg viewBox="0 0 320 165" width="100%" aria-label="Médiatrice du segment AB avec point T">
+              <!-- Médiatrice (m) -->
+              <line x1="160" y1="10" x2="160" y2="155" stroke="#7c3aed" stroke-width="2.5"/>
+              <text x="168" y="23" font-size="13" font-weight="900" fill="#7c3aed">(m)</text>
+              <!-- Segment [AB] -->
+              <line x1="50" y1="120" x2="270" y2="120" stroke="#111827" stroke-width="3"/>
+              <!-- Segments [TA] et [TB] -->
+              <line x1="50" y1="120" x2="160" y2="42" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
+              <line x1="270" y1="120" x2="160" y2="42" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
+              <!-- Angle droit -->
+              <rect x="160" y="106" width="14" height="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+              <!-- Codages égalité AI = IB -->
+              <line x1="100" y1="114" x2="106" y2="126" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="106" y1="114" x2="112" y2="126" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="210" y1="114" x2="216" y2="126" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="216" y1="114" x2="222" y2="126" stroke="#dc2626" stroke-width="2.5"/>
+              <!-- Points -->
+              <circle cx="50" cy="120" r="4.5" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/>
+              <text x="36" y="126" font-size="14" font-weight="900">A</text>
+              <circle cx="270" cy="120" r="4.5" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/>
+              <text x="278" y="126" font-size="14" font-weight="900">B</text>
+              <circle cx="160" cy="120" r="3.5" fill="#111827"/>
+              <text x="146" y="138" font-size="13" font-weight="900">I</text>
+              <circle cx="160" cy="42" r="5" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
+              <text x="171" y="47" font-size="14" font-weight="900" fill="#b45309">T</text>
+            </svg>
+            <div class="schema-caption">Tout point T de la médiatrice (m) est à égale distance de A et de B : TA = TB.</div>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 4 -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 4 (27 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-4')">⚡ Vérifier le Dojo 4</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>4.1</strong> La médiatrice d'un segment passe par son ...</span>
+            <select class="ninja-select" data-answer="milieu" data-xp="6">
+              <option value="">-- Choisir --</option>
+              <option value="milieu">milieu</option>
+              <option value="sommet">sommet</option>
+              <option value="centre">diamètre</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>4.2</strong> ... et elle est ... à ce segment.</span>
+            <select class="ninja-select" data-answer="perpendiculaire" data-xp="7">
+              <option value="">-- Choisir --</option>
+              <option value="parallèle">parallèle</option>
+              <option value="perpendiculaire">perpendiculaire</option>
+              <option value="confondue">confondue</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>4.3</strong> Si AB = 8 cm et I est le milieu de [AB], combien mesure AI (en cm) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="4" data-xp="7" placeholder="?"> cm</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>4.4</strong> Le point T est sur la médiatrice de [AB]. Si TA = <strong>6,2 cm</strong>, combien mesure TB (en cm) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="6.2" data-xp="7" placeholder="?"> cm</span>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-4"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 5 : LE MIROIR DES CLONES : LA SYMÉTRIE AXIALE [35 XP]
+         ====================================================================== -->
+    <article class="manga-panel" id="dojo-5">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-tag" style="background-color: var(--ggb-amber);">DOJO 5</span>
+          <h2 class="panel-title font-manga">LE MIROIR DES CLONES : LA SYMÉTRIE AXIALE</h2>
+        </div>
+        <span class="xp-tag">★ 35 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="tools-bar">
+          <span class="tools-label">Outils GeoGebra :</span>
+          <span class="ggb-badge">
+            <svg class="ggb-icon" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22" stroke="#dc2626" stroke-width="2"/><circle cx="6" cy="12" r="3" fill="#1d4ed8"/><circle cx="18" cy="12" r="3" fill="#1d4ed8"/></svg>
+            Symétrie axiale
+          </span>
+          <span class="ggb-badge">Polygone</span>
+          <span class="ggb-badge">Aire</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="steps-box">
+            <div class="steps-title">
+              <span>💻 Manipulations sur GeoGebra (+2 XP par étape)</span>
+              <span class="ono">CLONE!!</span>
+            </div>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>1.</strong> Trace une droite verticale <strong>(d)</strong> au milieu de l'écran : c'est l'axe du miroir.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>2.</strong> À gauche de (d), construis un polygone (demi-masque de ninja) avec l'outil <em>Polygone</em>.</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>3.</strong> Utilise l'outil <em>Symétrie axiale</em> : clique sur le polygone, puis sur la droite (d) pour invoquer son clone !</span>
+            </label>
+            <label class="step-item">
+              <input type="checkbox" class="step-check" data-xp="2">
+              <span><strong>4.</strong> Affiche l'<strong>Aire</strong> des deux moitiés, puis déplace un sommet à gauche pour voir le clone réagir instantanément.</span>
+            </label>
+          </div>
+
+          <!-- Schéma SVG Dojo 5 -->
+          <div class="schema-card">
+            <svg viewBox="0 0 320 155" width="100%" aria-label="Symétrie axiale d'une figure par rapport à une droite verticale d">
+              <!-- Axe (d) -->
+              <line x1="160" y1="10" x2="160" y2="145" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <text x="167" y="23" font-size="13" font-weight="900" fill="#dc2626">(d)</text>
+              <!-- Demi-masque gauche -->
+              <polygon points="150,35 75,55 95,125 150,115" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5"/>
+              <!-- Clone droit -->
+              <polygon points="170,35 245,55 225,125 170,115" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+              <!-- Lien A - A' -->
+              <line x1="75" y1="55" x2="245" y2="55" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <circle cx="75" cy="55" r="4" fill="#1d4ed8"/>
+              <text x="61" y="59" font-size="13" font-weight="900">A</text>
+              <circle cx="245" cy="55" r="4" fill="#d97706"/>
+              <text x="252" y="59" font-size="13" font-weight="900">A'</text>
+            </svg>
+            <div class="schema-caption">La symétrie axiale conserve les longueurs, les angles et les aires.</div>
+          </div>
+        </div>
+
+        <!-- Questions Dojo 5 -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">📝 Énigmes du Dojo 5 (27 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-5')">⚡ Vérifier le Dojo 5</button>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>5.1</strong> Si un segment [EF] mesure <strong>3,8 cm</strong>, combien mesure son symétrique [E'F'] (en cm) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="3.8" data-xp="9" placeholder="?"> cm</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>5.2</strong> Si l'aire du demi-masque est de <strong>12 cm²</strong>, quelle est l'aire totale du masque complet (en cm²) ?</span>
+            <span><input type="text" class="ninja-input" data-answer="24" data-xp="9" placeholder="?"> cm²</span>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>5.3</strong> Si A' est le symétrique de A par rapport à la droite (d), alors la droite (d) est la ... du segment [AA'].</span>
+            <select class="ninja-select" data-answer="médiatrice" data-xp="9">
+              <option value="">-- Choisir --</option>
+              <option value="médiatrice">médiatrice</option>
+              <option value="parallèle">parallèle</option>
+              <option value="diagonale">diagonale</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-5"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         DOJO 6 : ÉPREUVE FINALE DU GRAND MAÎTRE [30 XP]
+         ====================================================================== -->
+    <article class="manga-panel page-break" id="dojo-6">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="dojo-tag" style="background-color: var(--shonen-yellow); color: var(--ink);">DOJO 6</span>
+          <h2 class="panel-title font-manga">ÉPREUVE FINALE : LE TEST DU DÉPLACEMENT & LE BLASON</h2>
+        </div>
+        <span class="xp-tag">★ 30 XP</span>
+      </div>
+
+      <div class="panel-body">
+        <!-- Partie A : Débogage "L'attaque du Séisme" -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-title">🌋 Partie A — L'Attaque du Séisme (Test du déplacement • 18 XP)</span>
+            <button type="button" class="btn btn-verify no-print" onclick="verifyDojo('dojo-6')">⚡ Vérifier le Dojo 6</button>
+          </div>
+          <p style="font-size: 0.86rem; color: #334155;">
+            En géométrie dynamique, une figure est <strong>juste</strong> uniquement si elle garde ses propriétés quand on déplace un point libre ! Trouve l'outil GeoGebra qui aurait évité chaque erreur :
+          </p>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Cas 1 :</strong> Naruto a placé le point C « à l'œil » où deux cercles se coupent. Quand il bouge le centre A, C ne suit plus les cercles. Quel outil fallait-il utiliser ?</span>
+            <select class="ninja-select" data-answer="Intersection" data-xp="6">
+              <option value="">-- Outil GeoGebra --</option>
+              <option value="Point">Point</option>
+              <option value="Intersection">Intersection</option>
+              <option value="Segment">Segment</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Cas 2 :</strong> Sakura a tracé deux droites qui semblent former un angle droit à l'écran, mais quand elle tourne la première droite, l'angle passe à 74°. Quel outil manquait ?</span>
+            <select class="ninja-select" data-answer="Droite perpendiculaire" data-xp="6">
+              <option value="">-- Outil GeoGebra --</option>
+              <option value="Droite">Droite</option>
+              <option value="Droite perpendiculaire">Droite perpendiculaire</option>
+              <option value="Symétrie axiale">Symétrie axiale</option>
+            </select>
+          </div>
+
+          <div class="q-row">
+            <span class="q-label"><strong>Cas 3 :</strong> Sasuke a placé un point M au milieu de [AB] en comptant les carreaux. Quand il agrandit [AB], M n'est plus au milieu. Quel outil utiliser ?</span>
+            <select class="ninja-select" data-answer="Milieu ou centre" data-xp="6">
+              <option value="">-- Outil GeoGebra --</option>
+              <option value="Milieu ou centre">Milieu ou centre</option>
+              <option value="Cercle">Cercle (centre-rayon)</option>
+              <option value="Aire">Aire</option>
+            </select>
+          </div>
+
+          <div class="dojo-feedback" id="fb-dojo-6"></div>
+        </div>
+
+        <!-- Partie B : Projet libre guidé "Le Blason Dynamique du Clan" -->
+        <div class="steps-box">
+          <div class="steps-title">
+            <span>🛡️ Partie B — Projet Libre : Le Blason Dynamique du Clan (+3 XP par étape)</span>
+            <span class="ono">HOKAGE!</span>
+          </div>
+          <div class="project-grid">
+            <label class="project-card step-item">
+              <input type="checkbox" class="step-check" data-xp="3">
+              <span><strong>Étape 1 :</strong> Trace un axe vertical (d) et deux cercles concentriques (même centre O sur l'axe) de rayons différents.</span>
+            </label>
+            <label class="project-card step-item">
+              <input type="checkbox" class="step-check" data-xp="3">
+              <span><strong>Étape 2 :</strong> Construis des polygones réguliers (triangle, carré ou hexagone) ou des motifs géométriques à gauche de l'axe.</span>
+            </label>
+            <label class="project-card step-item">
+              <input type="checkbox" class="step-check" data-xp="3">
+              <span><strong>Étape 3 :</strong> Utilise l'outil <em>Symétrie axiale</em> pour rendre ton blason parfaitement symétrique et personnalise les couleurs !</span>
+            </label>
+            <label class="project-card step-item">
+              <input type="checkbox" class="step-check" data-xp="3">
+              <span><strong>Étape 4 (Test du Séisme) :</strong> Déplace le centre O avec la flèche <em>Déplacer</em> : tout ton blason doit rester intact !</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Partie C : Grille d'auto-évaluation -->
+        <div>
+          <h3 style="font-size: 0.95rem; font-weight: 900; margin-bottom: 0.45rem;">📋 Partie C — Auto-évaluation des compétences (Maths & GeoGebra)</h3>
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th style="text-align: left;">Compétence travaillée en 6ème</th>
+                <th style="width: 95px;">Débutant</th>
+                <th style="width: 95px;">En cours</th>
+                <th style="width: 95px;">Maîtrisé</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Utiliser correctement les notations [AB], (AB), [AB), AB, ∈ et ∉</td>
+                <td class="center"><input type="radio" name="ev1"></td>
+                <td class="center"><input type="radio" name="ev1"></td>
+                <td class="center"><input type="radio" name="ev1"></td>
+              </tr>
+              <tr>
+                <td>Construire des droites perpendiculaires, parallèles et des médiatrices</td>
+                <td class="center"><input type="radio" name="ev2"></td>
+                <td class="center"><input type="radio" name="ev2"></td>
+                <td class="center"><input type="radio" name="ev2"></td>
+              </tr>
+              <tr>
+                <td>Construire un triangle à l'aide de cercles et calculer un périmètre</td>
+                <td class="center"><input type="radio" name="ev3"></td>
+                <td class="center"><input type="radio" name="ev3"></td>
+                <td class="center"><input type="radio" name="ev3"></td>
+              </tr>
+              <tr>
+                <td>Construire une figure par symétrie axiale et réussir le test du déplacement</td>
+                <td class="center"><input type="radio" name="ev4"></td>
+                <td class="center"><input type="radio" name="ev4"></td>
+                <td class="center"><input type="radio" name="ev4"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         PIED DE PAGE / DIPLÔME IMPRIMABLE
+         ====================================================================== -->
+    <footer class="manga-panel" style="padding: 0.9rem 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+      <div>
+        <strong style="font-size: 0.95rem;">🏆 Barème des Rangs de l'Académie des Bâtisseurs :</strong>
+        <p style="font-size: 0.82rem; color: #334155;">
+          0–49 XP : Apprenti • 50–99 XP : Genin Géomètre • 100–149 XP : Chūnin Architecte • 150–189 XP : Jōnin du Compas • 190–200 XP : Grand Maître Hokage
+        </p>
+      </div>
+      <div style="border: 2.5px solid var(--ink); border-radius: 6px; padding: 0.35rem 0.85rem; background-color: #fefce8; text-align: center;">
+        <span style="display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;">Score Final</span>
+        <span class="font-manga" style="font-size: 1.25rem;" id="print-score">____ / 200 XP</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Toast de notification discret -->
+  <div class="toast no-print" id="toast-msg"></div>
+
+  <!-- ========================================================================
+       LOGIQUE JAVASCRIPT AUTONOME (XP, RANGS, VÉRIFICATION PAR DOJO)
+       ======================================================================== -->
+  <script>
+    /**
+     * Normalise une réponse utilisateur (gère les espaces, majuscules et virgules décimales).
+     */
+    function normalizeAnswer(val) {
+      return val.trim().replace(/\s+/g, ' ').replace(',', '.').toLowerCase();
+    }
+
+    /**
+     * Vérifie les questions d'un Dojo précis et affiche un feedback immédiat style manga.
+     */
+    function verifyDojo(dojoId) {
+      const dojoEl = document.getElementById(dojoId);
+      const fields = dojoEl.querySelectorAll('.ninja-input[data-answer], .ninja-select[data-answer]');
+      let correctCount = 0;
+
+      fields.forEach(field => {
+        const expected = normalizeAnswer(field.getAttribute('data-answer'));
+        const userVal = normalizeAnswer(field.value);
+
+        field.classList.remove('is-correct', 'is-wrong');
+        if (userVal !== '' && userVal === expected) {
+          field.classList.add('is-correct');
+          correctCount++;
+        } else {
+          field.classList.add('is-wrong');
+        }
+      });
+
+      const fb = document.getElementById('fb-' + dojoId);
+      fb.classList.remove('success', 'partial');
+      fb.classList.add('show');
+
+      if (correctCount === fields.length) {
+        fb.classList.add('success');
+        fb.textContent = `🔥 YOSH ! Dojo maîtrisé à 100% (${correctCount}/${fields.length} bonnes réponses) ! Sensei Kibo est fier de toi !`;
+      } else {
+        fb.classList.add('partial');
+        fb.textContent = `⚡ Bien tenté ! ${correctCount}/${fields.length} bonne(s) réponse(s). Corrige les cases en rouge et retente ta chance !`;
+      }
+
+      recalculateXP();
+    }
+
+    /**
+     * Recalcule le total d'XP (questions validées + étapes GeoGebra cochées)
+     * et met à jour la barre de progression et le rang du Bâtisseur.
+     */
+    function recalculateXP() {
+      let totalXP = 0;
+
+      // 1. XP des réponses correctes
+      document.querySelectorAll('.is-correct[data-xp]').forEach(el => {
+        totalXP += parseInt(el.getAttribute('data-xp'), 10) || 0;
+      });
+
+      // 2. XP des cases à cocher GeoGebra
+      document.querySelectorAll('.step-check:checked').forEach(cb => {
+        totalXP += parseInt(cb.getAttribute('data-xp'), 10) || 0;
+      });
+
+      if (totalXP > 200) totalXP = 200;
+
+      // Mise à jour de l'affichage XP
+      document.getElementById('xp-current').textContent = totalXP;
+      document.getElementById('xp-bar-fill').style.width = Math.round((totalXP / 200) * 100) + '%';
+      document.getElementById('print-score').textContent = `${totalXP} / 200 XP`;
+
+      // Évolution automatique du rang
+      let rank = 'APPRENTI';
+      if (totalXP >= 190) {
+        rank = 'GRAND MAÎTRE HOKAGE 👑';
+      } else if (totalXP >= 150) {
+        rank = 'JŌNIN DU COMPAS 🔥';
+      } else if (totalXP >= 100) {
+        rank = 'CHŪNIN ARCHITECTE ⚡';
+      } else if (totalXP >= 50) {
+        rank = 'GENIN GÉOMÈTRE 📐';
+      }
+
+      document.getElementById('rank-display').textContent = rank;
+    }
+
+    /**
+     * Affiche une notification discrète en bas à droite.
+     */
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.add('visible');
+      setTimeout(() => toast.classList.remove('visible'), 2500);
+    }
+
+    /**
+     * Réinitialise toute la fiche (réponses, cases cochées, feedbacks et XP).
+     */
+    function resetAll() {
+      document.querySelectorAll('.ninja-input').forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('is-correct', 'is-wrong');
+      });
+      document.querySelectorAll('.ninja-select').forEach(sel => {
+        sel.selectedIndex = 0;
+        sel.classList.remove('is-correct', 'is-wrong');
+      });
+      document.querySelectorAll('.step-check').forEach(cb => cb.checked = false);
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.dojo-feedback').forEach(fb => {
+        fb.classList.remove('show', 'success', 'partial');
+        fb.textContent = '';
+      });
+
+      recalculateXP();
+      showToast('↺ Fiche réinitialisée ! Prêt pour un nouvel entraînement.');
+    }
+
+    // Écouteur automatique sur toutes les cases à cocher d'étapes GeoGebra
+    document.querySelectorAll('.step-check').forEach(cb => {
+      cb.addEventListener('change', recalculateXP);
+    });
+  </script>
+</body>
+</html>
